@@ -1,0 +1,72 @@
+server:
+  port: 8083
+  servlet:
+    context-path: /msplaca-reportes
+
+spring:
+  application:
+    name: msplaca-reportes
+  config:
+    activate:
+      on-profile: default
+  jackson:
+    time-zone: America/Mexico_City
+  jpa:
+    show-sql: false
+    properties:
+      '[hibernate.globally_quoted_identifiers]': true
+      '[hibernate.globally_quoted_identifiers_skip_column_definitions]': true
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: America/Mexico_City
+    hibernate:
+      ddl-auto: none
+      naming: 
+          implicit-strategy: org.hibernate.boot.model.naming.ImplicitNamingStrategyLegacyJpaImpl
+          physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+  datasource:
+    url: jdbc:postgresql://10.166.0.54:5432/PLACSDDS_NORMALIZADA
+    username: postgres
+    password: admin123
+    driver-class-name: org.postgresql.Driver
+    hikari: 
+      pool-name: HikariCP-Pool
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      validation-timeout: 5000
+      keepalive-time: 60000
+
+management:
+     endpoints:
+        web:
+         base-path: /actuator
+         exposure:
+            include: health
+         endpoint:
+            health:
+            show-details: always
+         health:
+           defaults:
+           enabled: false
+           db:
+            enabled: true
+           ping:
+            enabled: true
+           info:
+           git:
+            mode: full
+#http://localhost:8081/msplaca-catalogos/swagger-ui/index.html
+jwt:
+   secret-key: yfKVgpyHPt3CQGYl9c9UkRcGWbvGMSIZV5Kq1MCBRnxc0rIOevSrj6pVscFU45no2FRwDQtMUj9wNU3eaumrmFSi2acnjMEJEkyn
+ # SWAGGER
+springdoc:
+   swagger-ui:
+     path: /swagger-ui
+   api-docs:
+     path: /v3/api-docs
+
+
