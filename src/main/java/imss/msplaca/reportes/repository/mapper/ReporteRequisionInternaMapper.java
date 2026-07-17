@@ -175,7 +175,8 @@ public interface ReporteRequisionInternaMapper {
             SELECT
                 pgi.id_grupo_ingrediente AS idGrupoIngrediente,
                 pgi.descripcion_grupo AS desGrupoIngrediente,
-                UPPER(LEFT(pgi.descripcion_grupo, 1)) AS letraGrupoIngrediente
+                UPPER(LEFT(pgi.descripcion_grupo, 1)) AS letraGrupoIngrediente,
+                'presentacionGrupo' AS presentacionGrupo
             FROM planeacion.minuta_variedad me
             INNER JOIN planeacion.periodo_dia d ON me.id_periodo_dia = d.id_periodo_dia
             INNER JOIN catalogo.periodo_planeacion pl ON pl.id_periodo_planeacion = d.id_periodo_planeacion
@@ -232,7 +233,6 @@ public interface ReporteRequisionInternaMapper {
                 INNER JOIN receta.ingrediente_presentacion ppi2 ON ppi2.id_ingrediente = t.id_ingrediente
                 INNER JOIN catalogo.presentacion_ingrediente ppi3 ON ppi2.id_presentacion = ppi3.id_presentacion
                 WHERE ppi2.id_grupo_ingrediente = #{idGrupoIngrediente}
-                   -- AND d.id_periodo_dia IN (1, 2, 3, 4, 5, 6, 7)
                   AND d.fecha BETWEEN TO_DATE(#{r.fechaInicio}, 'DD/MM/YYYY') AND TO_DATE(#{r.fechaFin}, 'DD/MM/YYYY')
                   AND me.id_umf = #{r.idUnidad}
                   AND me.id_servicio = #{r.idServicio}
@@ -261,6 +261,7 @@ public interface ReporteRequisionInternaMapper {
 				    id_ingrediente,
 				    ingrediente,
 				    presentacion,
+				    'unidadIngrediente' AS "unidadIngrediente",
 				    COALESCE(SUM(total) FILTER (WHERE dia = 'MARTES'), 0) AS martes,
 				    COALESCE(SUM(total) FILTER (WHERE dia = 'MIERCOLES'), 0) AS miercoles,
 				    COALESCE(SUM(total) FILTER (WHERE dia = 'JUEVES'), 0) AS jueves,

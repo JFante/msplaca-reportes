@@ -11,8 +11,11 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class GrupoIngredienteDTO {
 
-    private Long idGrupoIngrediente;
-    private String desGrupoIngrediente;
-    private String letraGrupoIngrediente;
+	private Long idGrupoIngrediente;
+	private String desGrupoIngrediente;
+	// Unidad
+	private String letraGrupoIngrediente;
+	// presentacion
+	private String presentacionGrupo;
 
 }
