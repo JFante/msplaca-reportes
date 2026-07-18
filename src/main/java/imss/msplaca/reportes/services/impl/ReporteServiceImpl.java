@@ -577,7 +577,6 @@ public class ReporteServiceImpl implements ReporteService {
 	@Override
 	public byte[] obtenerReporteMinutasPorRacion(OrdenReporteRequest request, UsuarioClaims usuarioClaims) {
 		log.info("obtenerReporteMinutasPorRacion {}", request);
-		var reporte = this.guardarDatosReporte(request, usuarioClaims);
 		List<String> fechas = fechaUtilService.obtenerFechasEntreDias(request.getFechaInicio(), request.getFechaFin(),Constantes.FORMATO_DD_MM_YYYY);
 
 		//se genera una por fecha
@@ -585,11 +584,9 @@ public class ReporteServiceImpl implements ReporteService {
 			List<JasperPrint> jasperPrints = new ArrayList<>();
 			for (String fecha : fechas) {
 				request.setFecha(fecha);
-				jasperPrints.add(generarJasperPrintMinutasPorRacion(request, reporte));
+				jasperPrints.add(generarJasperPrintMinutasPorRacion(request));
 			}
-
 			List<ExporterInputItem> exporterItems = jasperPrints.stream().map(SimpleExporterInputItem::new).collect(Collectors.toList());
-
 			JRPdfExporter exporter = new JRPdfExporter();
 			exporter.setExporterInput(new SimpleExporterInput(exporterItems));
 			ByteArrayOutputStream baos = new ByteArrayOutputStream();
@@ -607,13 +604,12 @@ public class ReporteServiceImpl implements ReporteService {
 	 * actualmente seteada en el request.
 	 *
 	 * @param request request con la fecha ya seteada
-	 * @param reporte datos del folio ya generado, reutilizados para todas las fechas
 	 * @return JasperPrint con el reporte llenado para esa fecha
 	 */
-	private JasperPrint generarJasperPrintMinutasPorRacion(OrdenReporteRequest request, ReporteDto reporte) throws JRException {
+	private JasperPrint generarJasperPrintMinutasPorRacion(OrdenReporteRequest request) throws JRException {
 		List<IngredienteRacionDTO> ingredientesPlatilloReporte = new ArrayList<>();
+		
 		List<MinutaVariedadDTO> minutaVariedades = reporteMinutaDesarrolladaRacionMapper.obtenerMinutaVariedadPorFecha(request);
-
 		// ahora se obtienen las variedades por el filtro
 		List<IngredienteRacionRowDTO> ingredientesPlatillo = reporteMinutaDesarrolladaRacionMapper.buscarIngredientesPlatillo(request);
 
@@ -641,6 +637,7 @@ public class ReporteServiceImpl implements ReporteService {
 				dto.setCveIngrediente(null);
 				dto.setDesIngrediente(row.getColumna4());
 				dto.setLetraPresentacion(row.getColumna2());
+				dto.setColumnaP(row.getColumnaP());
 
 				dto.setRacionesPorDieta(racionesActuales);
 				dto.setCantidadIngredientePorDieta(toBigDecimalList(row));
@@ -659,16 +656,18 @@ public class ReporteServiceImpl implements ReporteService {
 			log.warn("No se encontró el logo del IMSS en /reportes/img/logoImss.png");
 		}
 		parameters.put("logoImss", logoImss);
-		parameters.put("desFolio", reporte.getDesFolio());
+		
+		
 		parameters.put("unidad", this.obtenerDescUnidad(request.getIdUnidad()));
 		parameters.put("coordinacion", this.obtenerCoordinacionUnidadMedica(request.getIdUnidad()));
+		parameters.put("fechaInicio", request.getFechaInicio());
+		parameters.put("fechaFin", request.getFechaFin());
 
 		//solo para sacar la fehca y num
 		MinutaVariedadDTO primeraMinuta = minutaVariedades.isEmpty() ? null : minutaVariedades.get(0);
 		parameters.put("numeroMinuta", primeraMinuta == null || primeraMinuta.getNumMinuta() == null ? null : primeraMinuta.getNumMinuta().intValue());
 		parameters.put("fechaMinuta", request.getFecha());
 
-		parameters.put("descServicio", this.obtenerDescServicio(request.getIdServicio()));
 		parameters.put("esExcel", FormatoReporte.XLSX.getId() == request.getIdFormato());
 		JRBeanCollectionDataSource dataSource = new JRBeanCollectionDataSource(ingredientesPlatilloReporte);
 		return JasperFillManager.fillReport(jasperStream, parameters, dataSource);

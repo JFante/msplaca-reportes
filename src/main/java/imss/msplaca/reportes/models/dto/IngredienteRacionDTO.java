@@ -23,6 +23,7 @@ public class IngredienteRacionDTO {
     private String cveIngrediente;
     private String desIngrediente;
     private String letraPresentacion;
+    private String columnaP;
 
     //va por orden de indices: A, B, Blanda, Especial, HC, NA, LIP, Sin colesisto, C, E, Total (U va en letraPresentacion)
     private List<Integer> racionesPorDieta;

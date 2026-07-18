@@ -10,6 +10,7 @@ public class IngredienteRacionRowDTO {
 	private String columna1;
 	private String columna4;
 	private String columna2;
+	private String columnaP;
 
 	private String a;
 	private String b;
