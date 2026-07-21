@@ -15,7 +15,10 @@ public class GrupoIngredienteDTO {
 	private String desGrupoIngrediente;
 	// Unidad
 	private String letraGrupoIngrediente;
+	// dummy, ajustar query despues
+	private String letraUnidadGrupoIngrediente;
 	// presentacion
 	private String presentacionGrupo;
+	
 
 }

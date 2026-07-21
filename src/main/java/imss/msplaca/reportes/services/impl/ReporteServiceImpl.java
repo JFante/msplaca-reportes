@@ -405,9 +405,6 @@ public class ReporteServiceImpl implements ReporteService {
 	public byte[] obtenerReporteOrdenCompra(OrdenReporteRequest request, UsuarioClaims usuarioClaims) {
 		log.info("obtenerReporteOrdenCompra {}", request);
 
-		// se gaurda el reporte para generar el folio
-		var reporte = this.guardarDatosReporte(request, usuarioClaims);
-
 		//calculo de periodos en base a fecha inicio y fecha fin
 		List<PeriodoFechasDTO> periodosSemanales = fechaUtilService.obtenerPeriodosSemanales(request.getFechaInicio(),request.getFechaFin(), Constantes.FORMATO_DD_MM_YYYY);
 		log.info("periodosSemanales: {}", periodosSemanales);
@@ -417,7 +414,7 @@ public class ReporteServiceImpl implements ReporteService {
 			for (PeriodoFechasDTO periodo : periodosSemanales) {
 				request.setFechaInicio(periodo.getFechaInicio());
 				request.setFechaFin(periodo.getFechaFin());
-				jasperPrints.add(generarJasperPrintOrdenCompra(request, reporte));
+				jasperPrints.add(generarJasperPrintOrdenCompra(request,usuarioClaims));
 			}
 
 			List<ExporterInputItem> exporterItems = jasperPrints.stream()
@@ -444,8 +441,12 @@ public class ReporteServiceImpl implements ReporteService {
 	 * @param reporte datos del folio ya generado, reutilizados para todos los periodos
 	 * @return JasperPrint con el reporte llenado para ese periodo
 	 */
-	private JasperPrint generarJasperPrintOrdenCompra(OrdenReporteRequest request, ReporteDto reporte) throws JRException {
+	private JasperPrint generarJasperPrintOrdenCompra(OrdenReporteRequest request, UsuarioClaims usuarioClaims) throws JRException {
 		log.info("generarJasperPrintOrdenCompra {} ",request);
+		
+		// se guarda el reporte para generar el folio
+		var reporte = this.guardarDatosReporte(request,  usuarioClaims);
+		
 		List<LinkedHashMap<String, Object>> resumenMinutaSemana = reporteOrdenCompraMapper.obtenerResumenMinutaSemana(request);
 		List<GrupoIngredienteDTO> gruposIngredientes = reporteOrdenCompraMapper.obtenerGruposIngrediente(request);
 
@@ -810,6 +811,7 @@ public class ReporteServiceImpl implements ReporteService {
 								.letraGrupoIngrediente(grupoIngrediente.getLetraGrupoIngrediente())
 								.presentacionGrupo(grupoIngrediente.getPresentacionGrupo())
 								.unidadIngrediente((String) fila.get("unidadIngrediente"))
+								.letraUnidadGrupoIngrediente(grupoIngrediente.getLetraUnidadGrupoIngrediente())
 								.numCantidadPorDia(Stream.of("martes", "miercoles", "jueves", "viernes", "sabado_domingo","sabado", "domingo", "lunes", "total")
 								.map(fila::get)
 								.map(valor -> valor == null ? 0 : ((Number) valor).intValue())

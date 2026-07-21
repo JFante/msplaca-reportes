@@ -183,7 +183,8 @@ public interface ReporteOrdenCompraMapper {
             SELECT
                 pgi.id_grupo_ingrediente AS idGrupoIngrediente,
                 pgi.descripcion_grupo AS desGrupoIngrediente,
-                UPPER(LEFT(pgi.descripcion_grupo, 1)) AS letraGrupoIngrediente
+                UPPER(LEFT(pgi.descripcion_grupo, 1)) AS letraGrupoIngrediente,
+                'G' AS letraUnidadGrupoIngrediente
             FROM planeacion.minuta_variedad me
             INNER JOIN planeacion.periodo_dia d ON me.id_periodo_dia = d.id_periodo_dia
             INNER JOIN catalogo.periodo_planeacion pl ON pl.id_periodo_planeacion = d.id_periodo_planeacion
@@ -266,6 +267,7 @@ public interface ReporteOrdenCompraMapper {
                 id_ingrediente,
                 ingrediente,
                 presentacion,
+                'U' AS "unidadIngrediente",
                 COALESCE(SUM(total) FILTER (WHERE dia = 'MARTES'), 0) AS martes,
                 COALESCE(SUM(total) FILTER (WHERE dia = 'MIERCOLES'), 0) AS miercoles,
                 COALESCE(SUM(total) FILTER (WHERE dia = 'JUEVES'), 0) AS jueves,
