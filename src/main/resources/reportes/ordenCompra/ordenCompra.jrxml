@@ -627,6 +627,102 @@ DOM+LUN]]></text>
 			<expression><![CDATA[" " + $V{PAGE_NUMBER}]]></expression>
 		</element>
 	</pageFooter>
+	<lastPageFooter height="200">
+		<element kind="rectangle" uuid="6114c764-7901-4041-9ac6-86ba37d6f8ec" x="0" y="2" width="215" height="78">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+		</element>
+		<element kind="staticText" uuid="aa119001-0000-0000-0000-000000000001" x="0" y="7" width="215" height="14" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[ELABORÓ]]></text>
+		</element>
+		<element kind="line" uuid="aa119002-0000-0000-0000-000000000002" x="20" y="49" width="175" height="1">
+			<pen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+		</element>
+		<element kind="staticText" uuid="aa119003-0000-0000-0000-000000000003" x="0" y="52" width="215" height="12" hTextAlign="Center" vTextAlign="Top">
+			<text><![CDATA[Nutricionista Dietista]]></text>
+		</element>
+		<element kind="staticText" uuid="aa119004-0000-0000-0000-000000000004" x="0" y="66" width="215" height="12" hTextAlign="Center" vTextAlign="Top">
+			<text><![CDATA[Nombre y firma]]></text>
+		</element>
+		<element kind="rectangle" uuid="aa119010-0000-0000-0000-000000000010" x="273" y="2" width="215" height="78">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+		</element>
+		<element kind="line" uuid="aa119011-0000-0000-0000-000000000011" x="293" y="49" width="175" height="1">
+			<pen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+		</element>
+		<element kind="staticText" uuid="aa119012-0000-0000-0000-000000000012" x="273" y="52" width="215" height="12" hTextAlign="Center" vTextAlign="Top">
+			<text><![CDATA[Auxiliar de Almacén]]></text>
+		</element>
+		<element kind="staticText" uuid="aa119013-0000-0000-0000-000000000013" x="273" y="66" width="215" height="12" hTextAlign="Center" vTextAlign="Top">
+			<text><![CDATA[Nombre y firma]]></text>
+		</element>
+		<element kind="rectangle" uuid="aa119021-0000-0000-0000-000000000021" x="545" y="2" width="215" height="78">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+		</element>
+		<element kind="staticText" uuid="aa119020-0000-0000-0000-000000000020" x="545" y="7" width="215" height="14" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[AUTORIZÓ]]></text>
+		</element>
+		<element kind="line" uuid="aa119022-0000-0000-0000-000000000022" x="565" y="49" width="175" height="1">
+			<pen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+		</element>
+		<element kind="staticText" uuid="aa119023-0000-0000-0000-000000000023" x="545" y="52" width="215" height="12" hTextAlign="Center" vTextAlign="Top">
+			<text><![CDATA[Jefe de departamento de Nutrición y Dietética]]></text>
+		</element>
+		<element kind="staticText" uuid="aa119024-0000-0000-0000-000000000024" x="545" y="66" width="215" height="12" hTextAlign="Center" vTextAlign="Top">
+			<text><![CDATA[Nombre y firma]]></text>
+		</element>
+		<element kind="rectangle" uuid="aa119031-0000-0000-0000-000000000031" x="0" y="89" width="215" height="78">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+		</element>
+		<element kind="staticText" uuid="aa119030-0000-0000-0000-000000000030" x="0" y="94" width="215" height="14" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[RECIBIÓ]]></text>
+		</element>
+		<element kind="line" uuid="aa119032-0000-0000-0000-000000000032" x="20" y="136" width="175" height="1">
+			<pen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+		</element>
+		<element kind="staticText" uuid="aa119033-0000-0000-0000-000000000033" x="0" y="139" width="215" height="12" hTextAlign="Center" vTextAlign="Top">
+			<text><![CDATA[Proveedor]]></text>
+		</element>
+		<element kind="staticText" uuid="aa119034-0000-0000-0000-000000000034" x="0" y="153" width="215" height="12" hTextAlign="Center" vTextAlign="Top">
+			<text><![CDATA[Nombre Y Firma]]></text>
+		</element>
+		<element kind="staticText" uuid="aa119040-0000-0000-0000-000000000040" x="273" y="89" width="128" height="12" hTextAlign="Left" vTextAlign="Bottom">
+			<text><![CDATA[Nombre y giro de la empresa:]]></text>
+		</element>
+		<element kind="line" uuid="aa119041-0000-0000-0000-000000000041" x="405" y="100" width="348" height="1">
+			<pen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+		</element>
+		<element kind="staticText" uuid="aa119042-0000-0000-0000-000000000042" x="273" y="111" width="48" height="12" hTextAlign="Left" vTextAlign="Bottom">
+			<text><![CDATA[Domicilio:]]></text>
+		</element>
+		<element kind="line" uuid="aa119043-0000-0000-0000-000000000043" x="325" y="122" width="428" height="1">
+			<pen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+		</element>
+		<element kind="staticText" uuid="aa119044-0000-0000-0000-000000000044" x="273" y="133" width="90" height="12" hTextAlign="Left" vTextAlign="Bottom">
+			<text><![CDATA[Reg. Fed. Causantes:]]></text>
+		</element>
+		<element kind="line" uuid="aa119045-0000-0000-0000-000000000045" x="367" y="144" width="386" height="1">
+			<pen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+		</element>
+		<element kind="staticText" uuid="aa119046-0000-0000-0000-000000000046" x="273" y="155" width="112" height="12" hTextAlign="Left" vTextAlign="Bottom">
+			<text><![CDATA[Ced. Empadronamiento:]]></text>
+		</element>
+		<element kind="line" uuid="aa119047-0000-0000-0000-000000000047" x="389" y="166" width="364" height="1">
+			<pen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+		</element>
+		<element kind="textField" uuid="cc220003-0000-0000-0000-000000000003" x="330" y="177" width="70" height="10" bold="true" hTextAlign="Right" vTextAlign="Middle">
+			<printWhenExpression><![CDATA[!Boolean.TRUE.equals($P{esExcel})]]></printWhenExpression>
+			<expression><![CDATA[$V{PAGE_NUMBER} + " de "]]></expression>
+		</element>
+		<element kind="textField" uuid="cc220004-0000-0000-0000-000000000004" x="400" y="177" width="30" height="10" evaluationTime="Report" bold="true" hTextAlign="Left" vTextAlign="Middle">
+			<printWhenExpression><![CDATA[!Boolean.TRUE.equals($P{esExcel})]]></printWhenExpression>
+			<expression><![CDATA[" " + $V{PAGE_NUMBER}]]></expression>
+		</element>
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</lastPageFooter>
 	<summary height="10" splitType="Stretch">
 		<property name="com.jaspersoft.studio.unit.height" value="px"/>
 	</summary>
