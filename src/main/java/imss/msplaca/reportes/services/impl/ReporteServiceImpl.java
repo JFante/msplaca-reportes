@@ -408,13 +408,25 @@ public class ReporteServiceImpl implements ReporteService {
 		//calculo de periodos en base a fecha inicio y fecha fin
 		List<PeriodoFechasDTO> periodosSemanales = fechaUtilService.obtenerPeriodosSemanales(request.getFechaInicio(),request.getFechaFin(), Constantes.FORMATO_DD_MM_YYYY);
 		log.info("periodosSemanales: {}", periodosSemanales);
-
 		try {
 			List<JasperPrint> jasperPrints = new ArrayList<>();
 			for (PeriodoFechasDTO periodo : periodosSemanales) {
+				
 				request.setFechaInicio(periodo.getFechaInicio());
 				request.setFechaFin(periodo.getFechaFin());
-				jasperPrints.add(generarJasperPrintOrdenCompra(request,usuarioClaims));
+
+				// datos del periodo, compartidos por todos los grupos de ese periodo
+				List<LinkedHashMap<String, Object>> resumenMinutaSemana = reporteOrdenCompraMapper.obtenerResumenMinutaSemana(request);
+				List<GrupoIngredienteDTO> gruposIngredientes = reporteOrdenCompraMapper.obtenerGruposIngrediente(request);
+
+				List<String> fechasSurtido = obtenerColumnasPorConcepto(resumenMinutaSemana, Constantes.CONCEPTO_DIA_SURTIDO);
+				List<String> fechasMinuta = obtenerColumnasPorConcepto(resumenMinutaSemana, Constantes.CONCEPTO_FECHA_MINUTA);
+				List<String> minutas = obtenerColumnasPorConcepto(resumenMinutaSemana, Constantes.CONCEPTO_MINUTA);
+
+				// 1 reporte (1 folio) por cada grupo de alimentos dentro del periodo
+				for (GrupoIngredienteDTO grupoIngrediente : gruposIngredientes) {
+					jasperPrints.add(generarJasperPrintOrdenCompra(request, usuarioClaims, grupoIngrediente,fechasSurtido, fechasMinuta, minutas));
+				}
 			}
 
 			List<ExporterInputItem> exporterItems = jasperPrints.stream()
@@ -434,32 +446,26 @@ public class ReporteServiceImpl implements ReporteService {
 	}
 
 	/**
-	 * Genera el JasperPrint de la orden de compra para el periodo semanal
-	 * (fechaInicio/fechaFin) actualmente seteado en el request.
+	 * Genera el JasperPrint de la orden de compra para un grupo de alimentos
+	 * dentro del periodo semanal (fechaInicio/fechaFin) 
 	 *
 	 * @param request request con fechaInicio/fechaFin del periodo ya seteados
-	 * @param reporte datos del folio ya generado, reutilizados para todos los periodos
-	 * @return JasperPrint con el reporte llenado para ese periodo
+	 * @param grupoIngrediente grupo de alimentos a incluir en este reporte
+	 * @param fechasSurtido/fechasMinuta/minutas datos del periodo, ya calculados una vez y reutilizados por cada grupo
+	 * @return JasperPrint con el reporte llenado para ese periodo+grupo
 	 */
-	private JasperPrint generarJasperPrintOrdenCompra(OrdenReporteRequest request, UsuarioClaims usuarioClaims) throws JRException {
-		log.info("generarJasperPrintOrdenCompra {} ",request);
+	private JasperPrint generarJasperPrintOrdenCompra(OrdenReporteRequest request, UsuarioClaims usuarioClaims,
+			GrupoIngredienteDTO grupoIngrediente, List<String> fechasSurtido, List<String> fechasMinuta,
+			List<String> minutas) throws JRException {
 		
-		// se guarda el reporte para generar el folio
-		var reporte = this.guardarDatosReporte(request,  usuarioClaims);
-		
-		List<LinkedHashMap<String, Object>> resumenMinutaSemana = reporteOrdenCompraMapper.obtenerResumenMinutaSemana(request);
-		List<GrupoIngredienteDTO> gruposIngredientes = reporteOrdenCompraMapper.obtenerGruposIngrediente(request);
+		log.info("generarJasperPrintOrdenCompra {} grupoIngrediente={}", request, grupoIngrediente.getIdGrupoIngrediente());
 
-		List<String> fechasSurtido = obtenerColumnasPorConcepto(resumenMinutaSemana, Constantes.CONCEPTO_DIA_SURTIDO);
-		List<String> fechasMinuta = obtenerColumnasPorConcepto(resumenMinutaSemana, Constantes.CONCEPTO_FECHA_MINUTA);
-		List<String> minutas = obtenerColumnasPorConcepto(resumenMinutaSemana, Constantes.CONCEPTO_MINUTA);
+		// se guarda el reporte para generar el folio (1 folio por periodo+grupo)
+		// TODO ajustar el folio
+		var reporte = this.guardarDatosReporte(request, usuarioClaims);
 
-		//por cada grupo , sacamos su ingredientes
-		List<IngredienteDTO> ingredientesOrdenCompra = new ArrayList<>();
-		for (GrupoIngredienteDTO grupoIngrediente : gruposIngredientes) {
-			var ingredientes = reporteOrdenCompraMapper.obtenerIngredientesPorGrupo(request, grupoIngrediente.getIdGrupoIngrediente());
-			ingredientesOrdenCompra.addAll(mapearIngredientesPorGrupo(ingredientes, grupoIngrediente));
-		}
+		var ingredientes = reporteOrdenCompraMapper.obtenerIngredientesPorGrupo(request,grupoIngrediente.getIdGrupoIngrediente());
+		List<IngredienteDTO> ingredientesOrdenCompra = mapearIngredientesPorGrupo(ingredientes, grupoIngrediente);
 
 		InputStream jasperStream = getClass().getResourceAsStream("/reportes/ordenCompra/ordenCompra.jasper");
 		if (jasperStream == null) {
@@ -475,14 +481,13 @@ public class ReporteServiceImpl implements ReporteService {
 		parameters.put("unidad", this.obtenerDescUnidad(request.getIdUnidad()));
 		parameters.put("coordinacion", this.obtenerCoordinacionUnidadMedica(request.getIdUnidad()));
 		parameters.put("esExcel", FormatoReporte.XLSX.getId() == request.getIdFormato());
-
-		parameters.put("fechaInicio", request.getFechaInicio()); 
+		
+		parameters.put("fechaInicio", request.getFechaInicio());
 		parameters.put("fechaFin", request.getFechaFin());
 
 		parameters.put("fechasSurtido", fechasSurtido);
 		parameters.put("fechasMinuta", fechasMinuta);
 		parameters.put("minutas", minutas);
-
 		JRBeanCollectionDataSource dataSource = new JRBeanCollectionDataSource(ingredientesOrdenCompra);
 		return JasperFillManager.fillReport(jasperStream, parameters, dataSource);
 	}
