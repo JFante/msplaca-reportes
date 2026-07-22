@@ -1,5 +1,5 @@
 <!-- Created with Jaspersoft Studio version 7.0.1.final using JasperReports Library version 7.0.1-573496633c2b4074e32f433154b543003f7d2498  -->
-<jasperReport name="solicitudExtraordinariaProveedor" language="java" pageWidth="800" pageHeight="595" orientation="Landscape" columnWidth="760" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" whenNoDataType="AllSectionsNoDetail" uuid="28a22f62-760f-4895-89b5-c8b7254eb71a">
+<jasperReport name="solicitudExtraordinariaProveedor" language="java" pageWidth="800" pageHeight="595" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="760" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="28a22f62-760f-4895-89b5-c8b7254eb71a">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<style name="defaultStyle" default="true" fontName="DejaVu Sans" fontSize="8.0"/>
 	<parameter name="logoImss" class="java.io.InputStream"/>
@@ -10,14 +10,13 @@
 	<parameter name="matriculaResponsable" class="java.lang.String"/>
 	<parameter name="nomUsuarioAutorizado" class="java.lang.String"/>
 	<parameter name="matriculaAutorizado" class="java.lang.String"/>
-	<parameter name="fechaInicio" class="java.lang.String"/>
-	<parameter name="fechaFin" class="java.lang.String"/>
+	<parameter name="fechaRegistro" class="java.lang.String"/>
+	<parameter name="fechaEntrega" class="java.lang.String"/>
 	<parameter name="esExcel" class="java.lang.Boolean">
 		<defaultValueExpression><![CDATA[Boolean.FALSE]]></defaultValueExpression>
 	</parameter>
-	<parameter name="fechasEntrega" class="java.util.List">
-		<defaultValueExpression><![CDATA[java.util.Arrays.asList("", "", "", "", "", "", "", "", "")]]></defaultValueExpression>
-	</parameter>
+	<parameter name="rolResponsable" class="java.lang.String"/>
+	<parameter name="rolAutorizado" class="java.lang.String"/>
 	<query language="sql"><![CDATA[]]></query>
 	<field name="idGrupoIngrediente" class="java.lang.Long"/>
 	<field name="desGrupoIngrediente" class="java.lang.String"/>
@@ -28,11 +27,12 @@
 	<field name="cveIngrediente" class="java.lang.String"/>
 	<field name="letraGrupoIngrediente" class="java.lang.String"/>
 	<field name="numCantidadPorDia" class="java.util.List"/>
+	<field name="descUnidad" class="java.lang.String"/>
 	<group name="grupoCategoria">
 		<expression><![CDATA[$F{idGrupoIngrediente}]]></expression>
 		<groupHeader>
 			<band height="16">
-				<element kind="textField" uuid="8dde7f95-cc52-442f-b8a7-0373ece48242" mode="Opaque" x="0" y="0" width="107" height="16" backcolor="#EDEFF2" bold="true" vTextAlign="Middle">
+				<element kind="textField" uuid="8dde7f95-cc52-442f-b8a7-0373ece48242" mode="Opaque" x="0" y="0" width="360" height="16" backcolor="#EDEFF2" bold="true" vTextAlign="Middle">
 					<expression><![CDATA[$F{desGrupoIngrediente} != null ? $F{desGrupoIngrediente} : ""]]></expression>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
@@ -43,23 +43,37 @@
 						<bottomPen lineWidth="1.5" lineStyle="Solid" lineColor="#000000"/>
 					</box>
 				</element>
-				<element kind="textField" uuid="cf115a22-6c36-4b11-9a12-260f0eec40b8" mode="Opaque" x="107" y="0" width="26" height="16" backcolor="#EDEFF2" bold="true" hTextAlign="Right" vTextAlign="Middle">
-					<expression><![CDATA[$F{letraGrupoIngrediente} != null ? $F{letraGrupoIngrediente} : ""]]></expression>
+				<element kind="staticText" uuid="7cfe47fb-5442-4f73-be70-8239a4ca0de8" mode="Opaque" x="360" y="0" width="133" height="16" backcolor="#EDEFF2" bold="true" vTextAlign="Middle">
+					<text><![CDATA[UNIDAD]]></text>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<box>
+						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0"/>
+						<bottomPen lineWidth="1.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+				</element>
+				<element kind="staticText" uuid="4ffa5ecc-d271-4561-addc-dfdb4371d121" mode="Opaque" x="493" y="0" width="133" height="16" backcolor="#EDEFF2" bold="true" vTextAlign="Middle">
+					<text><![CDATA[PRESENTACIÓN]]></text>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<box>
 						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 						<bottomPen lineWidth="1.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
 				</element>
-				<element kind="staticText" uuid="d2f6a1f1-1a2b-4c3d-9e5f-7a8b9c0d1e2f" mode="Opaque" x="133" y="0" width="627" height="16" backcolor="#EDEFF2" bold="true" vTextAlign="Middle">
-					<text><![CDATA[]]></text>
+				<element kind="staticText" uuid="d2f6a1f1-1a2b-4c3d-9e5f-7a8b9c0d1e2f" mode="Opaque" x="626" y="0" width="134" height="16" backcolor="#EDEFF2" bold="true" vTextAlign="Middle">
+					<text><![CDATA[CANTIDAD]]></text>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<box>
 						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0"/>
 						<bottomPen lineWidth="1.5" lineStyle="Solid" lineColor="#000000"/>
 						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
@@ -67,217 +81,52 @@
 			</band>
 		</groupHeader>
 		<groupFooter>
-			<band height="5"/>
+			<band height="4"/>
 		</groupFooter>
 	</group>
 	<background splitType="Stretch"/>
 	<title height="1" splitType="Stretch">
 		<property name="com.jaspersoft.studio.unit.height" value="px"/>
 	</title>
-	<pageHeader height="85" splitType="Stretch">
+	<pageHeader height="90" splitType="Stretch">
 		<element kind="image" uuid="fbb617cd-1abd-4a67-bf01-9be029c8b75d" x="5" y="10" width="70" height="55">
 			<expression><![CDATA[$P{logoImss}]]></expression>
 		</element>
-		<element kind="staticText" uuid="3c91d324-47a4-47c8-9dd5-2aeaad69cf1a" x="85" y="10" width="500" height="13" bold="true">
+		<element kind="staticText" uuid="3c91d324-47a4-47c8-9dd5-2aeaad69cf1a" x="85" y="10" width="450" height="13" bold="true">
 			<text><![CDATA[INSTITUTO MEXICANO DEL SEGURO SOCIAL]]></text>
 		</element>
-		<element kind="staticText" uuid="2c62e464-42c4-4cff-a0d2-2633d163434f" x="85" y="24" width="500" height="11">
+		<element kind="staticText" uuid="2c62e464-42c4-4cff-a0d2-2633d163434f" x="85" y="24" width="450" height="11">
 			<text><![CDATA[DIRECCIÓN DE PRESTACIONES MÉDICAS]]></text>
 		</element>
-		<element kind="staticText" uuid="556f12d8-e2c1-4d10-81ba-f4969f864b7c" x="85" y="35" width="500" height="11">
+		<element kind="staticText" uuid="556f12d8-e2c1-4d10-81ba-f4969f864b7c" x="85" y="35" width="450" height="11">
 			<text><![CDATA[UNIDAD DE ATENCIÓN MÉDICA]]></text>
 		</element>
-		<element kind="textField" uuid="9ec82ed5-8cde-417d-a974-a78678ee7ca7" x="85" y="46" width="500" height="11">
+		<element kind="textField" uuid="9ec82ed5-8cde-417d-a974-a78678ee7ca7" x="85" y="46" width="450" height="11">
 			<expression><![CDATA[$P{coordinacion} != null ? $P{coordinacion} : ""]]></expression>
 		</element>
-		<element kind="textField" uuid="901815bd-613d-407a-811f-6c83c5048b71" x="543" y="10" width="217" height="13" bold="true" hTextAlign="Right">
+		<element kind="staticText" uuid="75c69535-c4e6-4513-904f-47c5f1624b0f" x="85" y="57" width="450" height="13" bold="true">
+			<text><![CDATA[SOLICITUD EXTRAORDINARIA AL PROVEEDOR.]]></text>
+		</element>
+		<element kind="staticText" uuid="a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d" x="543" y="10" width="217" height="13" bold="true" hTextAlign="Right">
+			<text><![CDATA[PLACA - PLANEACIÓN Y CONTROL DE ALIMENTO]]></text>
+		</element>
+		<element kind="textField" uuid="901815bd-613d-407a-811f-6c83c5048b71" x="543" y="24" width="217" height="13" bold="true" hTextAlign="Right">
 			<expression><![CDATA["Folio: " + ($P{desFolio} != null ? $P{desFolio} : "")]]></expression>
 		</element>
-		<element kind="textField" uuid="75c69535-c4e6-4513-904f-47c5f1624b0f" x="85" y="69" width="450" height="13" bold="true">
-			<expression><![CDATA["SOLICITUD EXTRAORDINARIA AL PROVEEDOR DEL " + ($P{fechaInicio} != null ? $P{fechaInicio} : "") + " AL " + ($P{fechaFin} != null ? $P{fechaFin} : "")]]></expression>
-		</element>
-		<element kind="textField" uuid="09fd9672-d23b-4636-9c89-1fae63fda6fb" x="495" y="69" width="265" height="13" bold="true" hTextAlign="Right">
+		<element kind="textField" uuid="09fd9672-d23b-4636-9c89-1fae63fda6fb" x="543" y="38" width="217" height="13" bold="false" hTextAlign="Right">
 			<expression><![CDATA["UNIDAD: " + ($P{unidad} != null ? $P{unidad} : "")]]></expression>
+		</element>
+		<element kind="textField" uuid="c4d5e6f7-a8b9-4c0d-9e1f-2a3b4c5d6e7f" x="5" y="74" width="755" height="13" markup="styled">
+			<expression><![CDATA["FECHA DE REGISTRO: <style isBold=\"true\">" + ($P{fechaRegistro} != null ? $P{fechaRegistro} : "") + "</style> - FECHA DE ENTREGA: <style isBold=\"true\">" + ($P{fechaEntrega} != null ? $P{fechaEntrega} : "") + "</style>"]]></expression>
 		</element>
 		<property name="com.jaspersoft.studio.unit.height" value="px"/>
 	</pageHeader>
-	<columnHeader height="63" splitType="Stretch">
-		<element kind="staticText" uuid="d2a10000-0000-0000-0000-000000000000" mode="Opaque" x="0" y="0" width="133" height="27" backcolor="#EDEFF2" bold="true" hTextAlign="Left" vTextAlign="Middle">
-			<text><![CDATA[DIA DE LA SEMANA]]></text>
-			<box leftPadding="4">
-				<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-			</box>
-		</element>
-		<element kind="staticText" uuid="d2a10001-0000-0000-0000-000000000001" mode="Opaque" x="133" y="0" width="70" height="27" backcolor="#EDEFF2" bold="true" hTextAlign="Center" vTextAlign="Middle">
-			<text><![CDATA[MARTES]]></text>
-			<box>
-				<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-			</box>
-		</element>
-		<element kind="staticText" uuid="d2a10002-0000-0000-0000-000000000002" mode="Opaque" x="203" y="0" width="70" height="27" backcolor="#EDEFF2" bold="true" hTextAlign="Center" vTextAlign="Middle">
-			<text><![CDATA[MIÉRCOLES]]></text>
-			<box>
-				<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-			</box>
-		</element>
-		<element kind="staticText" uuid="d2a10003-0000-0000-0000-000000000003" mode="Opaque" x="273" y="0" width="70" height="27" backcolor="#EDEFF2" bold="true" hTextAlign="Center" vTextAlign="Middle">
-			<text><![CDATA[JUEVES]]></text>
-			<box>
-				<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-			</box>
-		</element>
-		<element kind="staticText" uuid="d2a10004-0000-0000-0000-000000000004" mode="Opaque" x="343" y="0" width="70" height="27" backcolor="#EDEFF2" bold="true" hTextAlign="Center" vTextAlign="Middle">
-			<text><![CDATA[VIERNES]]></text>
-			<box>
-				<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-			</box>
-		</element>
-		<element kind="staticText" uuid="d2a10005-0000-0000-0000-000000000005" mode="Opaque" x="413" y="0" width="70" height="27" backcolor="#EDEFF2" bold="true" hTextAlign="Center" vTextAlign="Middle">
-			<text><![CDATA[SÁBADO
-DOM+LUN]]></text>
-			<box>
-				<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-			</box>
-		</element>
-		<element kind="staticText" uuid="d2a10006-0000-0000-0000-000000000006" mode="Opaque" x="483" y="0" width="70" height="27" backcolor="#EDEFF2" bold="true" hTextAlign="Center" vTextAlign="Middle">
-			<text><![CDATA[]]></text>
-			<box>
-				<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-			</box>
-		</element>
-		<element kind="staticText" uuid="d2a10007-0000-0000-0000-000000000007" mode="Opaque" x="553" y="0" width="69" height="27" backcolor="#EDEFF2" bold="true" hTextAlign="Center" vTextAlign="Middle">
-			<text><![CDATA[]]></text>
-			<box>
-				<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-			</box>
-		</element>
-		<element kind="staticText" uuid="d2a10008-0000-0000-0000-000000000008" mode="Opaque" x="622" y="0" width="69" height="27" backcolor="#EDEFF2" bold="true" hTextAlign="Center" vTextAlign="Middle">
-			<text><![CDATA[LUNES]]></text>
-			<box>
-				<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-			</box>
-		</element>
-		<element kind="staticText" uuid="d2a10009-0000-0000-0000-000000000009" mode="Opaque" x="691" y="0" width="69" height="27" backcolor="#EDEFF2" bold="true" hTextAlign="Center" vTextAlign="Middle">
-			<text><![CDATA[SEMANA]]></text>
-			<box>
-				<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-			</box>
-		</element>
-		<element kind="staticText" uuid="d2a20000-0000-0000-0000-000000000000" stretchType="ElementGroupHeight" x="0" y="27" width="133" height="26" bold="true" hTextAlign="Left" vTextAlign="Middle">
-			<text><![CDATA[DÍA DE ENTREGA]]></text>
-			<box leftPadding="4">
-				<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-			</box>
-		</element>
-		<element kind="textField" uuid="d2a20001-0000-0000-0000-000000000001" stretchType="ElementGroupHeight" x="133" y="27" width="70" height="26" hTextAlign="Center" vTextAlign="Middle">
-			<expression><![CDATA[(String)$P{fechasEntrega}.get(0)]]></expression>
-			<box>
-				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-			</box>
-		</element>
-		<element kind="textField" uuid="d2a20002-0000-0000-0000-000000000002" stretchType="ElementGroupHeight" x="203" y="27" width="70" height="26" hTextAlign="Center" vTextAlign="Middle">
-			<expression><![CDATA[(String)$P{fechasEntrega}.get(1)]]></expression>
-			<box>
-				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-			</box>
-		</element>
-		<element kind="textField" uuid="d2a20003-0000-0000-0000-000000000003" stretchType="ElementGroupHeight" x="273" y="27" width="70" height="26" hTextAlign="Center" vTextAlign="Middle">
-			<expression><![CDATA[(String)$P{fechasEntrega}.get(2)]]></expression>
-			<box>
-				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-			</box>
-		</element>
-		<element kind="textField" uuid="d2a20004-0000-0000-0000-000000000004" stretchType="ElementGroupHeight" x="343" y="27" width="70" height="26" hTextAlign="Center" vTextAlign="Middle">
-			<expression><![CDATA[(String)$P{fechasEntrega}.get(3)]]></expression>
-			<box>
-				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-			</box>
-		</element>
-		<element kind="textField" uuid="d2a20005-0000-0000-0000-000000000005" x="413" y="27" width="70" height="26" textAdjust="StretchHeight" hTextAlign="Center" vTextAlign="Middle">
-			<expression><![CDATA[(String)$P{fechasEntrega}.get(4)]]></expression>
-			<box>
-				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-			</box>
-		</element>
-		<element kind="textField" uuid="d2a20006-0000-0000-0000-000000000006" stretchType="ElementGroupHeight" x="483" y="27" width="70" height="26" hTextAlign="Center" vTextAlign="Middle">
-			<expression><![CDATA[(String)$P{fechasEntrega}.get(5)]]></expression>
-			<box>
-				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-			</box>
-		</element>
-		<element kind="textField" uuid="d2a20007-0000-0000-0000-000000000007" stretchType="ElementGroupHeight" x="553" y="27" width="69" height="26" hTextAlign="Center" vTextAlign="Middle">
-			<expression><![CDATA[(String)$P{fechasEntrega}.get(6)]]></expression>
-			<box>
-				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-			</box>
-		</element>
-		<element kind="textField" uuid="d2a20008-0000-0000-0000-000000000008" stretchType="ElementGroupHeight" x="622" y="27" width="69" height="26" hTextAlign="Center" vTextAlign="Middle">
-			<expression><![CDATA[(String)$P{fechasEntrega}.get(7)]]></expression>
-			<box>
-				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-			</box>
-		</element>
-		<element kind="textField" uuid="d2a20009-0000-0000-0000-000000000009" stretchType="ElementGroupHeight" x="691" y="27" width="69" height="26" hTextAlign="Center" vTextAlign="Middle">
-			<expression><![CDATA[(String)$P{fechasEntrega}.get(8)]]></expression>
-			<box>
-				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-			</box>
-		</element>
+	<columnHeader height="2" splitType="Stretch">
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
 	</columnHeader>
 	<detail>
 		<band height="16" splitType="Stretch">
-			<element kind="textField" uuid="c8590e31-418b-4bd3-8dca-f89462be04a3" x="0" y="0" width="107" height="16" textAdjust="StretchHeight" hTextAlign="Left" vTextAlign="Middle">
+			<element kind="textField" uuid="c8590e31-418b-4bd3-8dca-f89462be04a3" x="0" y="0" width="360" height="16" textAdjust="StretchHeight" hTextAlign="Left" vTextAlign="Middle">
 				<expression><![CDATA[$F{desIngrediente}]]></expression>
 				<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -290,8 +139,8 @@ DOM+LUN]]></text>
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 			</element>
-			<element kind="textField" uuid="4c968b2f-909f-417b-aa6b-8add30798251" stretchType="ElementGroupHeight" x="107" y="0" width="26" height="16" hTextAlign="Right" vTextAlign="Middle">
-				<expression><![CDATA[$F{letraPresentacion}]]></expression>
+			<element kind="textField" uuid="4c968b2f-909f-417b-aa6b-8add30798251" stretchType="ElementGroupHeight" x="360" y="0" width="133" height="16" hTextAlign="Left" vTextAlign="Middle">
+				<expression><![CDATA[$F{descUnidad}]]></expression>
 				<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -303,92 +152,26 @@ DOM+LUN]]></text>
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 			</element>
-			<element kind="textField" uuid="e32e9b4c-40c0-4253-8b98-d10b690de2e3" stretchType="ElementGroupHeight" x="133" y="0" width="70" height="16" hTextAlign="Center" vTextAlign="Middle">
-				<expression><![CDATA[(java.lang.Integer)$F{numCantidadPorDia}.get(0)]]></expression>
+			<element kind="textField" uuid="320ed24d-a256-40b8-a0bc-6b612a068a74" stretchType="ElementGroupHeight" x="493" y="0" width="133" height="16" hTextAlign="Left" vTextAlign="Middle">
+				<expression><![CDATA[$F{desPresentacion}]]></expression>
 				<property name="com.jaspersoft.studio.unit.x" value="px"/>
-				<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				<box>
-					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-			</element>
-			<element kind="textField" uuid="6d4303bf-5bd4-41cf-b62d-70ab2c097a67" stretchType="ElementGroupHeight" x="203" y="0" width="70" height="16" hTextAlign="Center" vTextAlign="Middle">
-				<expression><![CDATA[(java.lang.Integer)$F{numCantidadPorDia}.get(1)]]></expression>
-				<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				<box>
-					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-			</element>
-			<element kind="textField" uuid="20e57acd-b6bc-427d-9475-3732b9e4d031" stretchType="ElementGroupHeight" x="273" y="0" width="70" height="16" hTextAlign="Center" vTextAlign="Middle">
-				<expression><![CDATA[(java.lang.Integer)$F{numCantidadPorDia}.get(2)]]></expression>
-				<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				<box>
-					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-			</element>
-			<element kind="textField" uuid="061e7f1e-4526-44ae-a5c5-b373cba26d42" stretchType="ElementGroupHeight" x="343" y="0" width="70" height="16" hTextAlign="Center" vTextAlign="Middle">
-				<expression><![CDATA[(java.lang.Integer)$F{numCantidadPorDia}.get(3)]]></expression>
-				<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				<box>
-					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-			</element>
-			<element kind="textField" uuid="60837095-21b7-4123-b258-0c8df2e43062" stretchType="ElementGroupHeight" x="413" y="0" width="70" height="16" hTextAlign="Center" vTextAlign="Middle">
-				<expression><![CDATA[(java.lang.Integer)$F{numCantidadPorDia}.get(4)]]></expression>
-				<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				<box>
-					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-			</element>
-			<element kind="textField" uuid="81a3f0d1-617b-47c3-b65a-9f7b92e2275a" stretchType="ElementGroupHeight" x="483" y="0" width="70" height="16" hTextAlign="Center" vTextAlign="Middle">
-				<expression><![CDATA[(java.lang.Integer)$F{numCantidadPorDia}.get(5)]]></expression>
-				<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				<box>
-					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-			</element>
-			<element kind="textField" uuid="f534e114-c1f8-4a68-a760-307357db505f" stretchType="ElementGroupHeight" x="553" y="0" width="69" height="16" hTextAlign="Center" vTextAlign="Middle">
-				<expression><![CDATA[(java.lang.Integer)$F{numCantidadPorDia}.get(6)]]></expression>
-				<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				<box>
-					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-			</element>
-			<element kind="textField" uuid="a99118ff-5c98-4212-a7ea-bbcde8627800" stretchType="ElementGroupHeight" x="622" y="0" width="69" height="16" hTextAlign="Center" vTextAlign="Middle">
-				<expression><![CDATA[(java.lang.Integer)$F{numCantidadPorDia}.get(7)]]></expression>
-				<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				<box>
-					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-			</element>
-			<element kind="textField" uuid="4033fe44-3357-4749-a9d2-f31f4aa17cb1" stretchType="ElementGroupHeight" x="691" y="0" width="69" height="16" hTextAlign="Center" vTextAlign="Middle">
-				<expression><![CDATA[(java.lang.Integer)$F{numCantidadPorDia}.get(8)]]></expression>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="cff635ea-dcc1-44e6-aa3c-4cae6c23437a" stretchType="ElementGroupHeight" x="626" y="0" width="134" height="16" hTextAlign="Left" vTextAlign="Middle">
+				<expression><![CDATA[$F{numCantidad}]]></expression>
+				<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<box leftPadding="4">
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -398,93 +181,105 @@ DOM+LUN]]></text>
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 		</band>
 	</detail>
-	<columnFooter height="10" splitType="Stretch">
-		<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
-	</columnFooter>
 	<pageFooter height="15" splitType="Stretch">
-		<element kind="textField" uuid="cc220001-0000-0000-0000-000000000001" x="330" y="3" width="70" height="10" bold="true" hTextAlign="Right" vTextAlign="Middle">
+		<element kind="textField" uuid="cc220001-0000-0000-0000-000000000001" x="310" y="3" width="70" height="10" bold="true" hTextAlign="Right" vTextAlign="Middle">
 			<printWhenExpression><![CDATA[!Boolean.TRUE.equals($P{esExcel})]]></printWhenExpression>
 			<expression><![CDATA[$V{PAGE_NUMBER} + " de "]]></expression>
 		</element>
-		<element kind="textField" uuid="cc220002-0000-0000-0000-000000000002" x="400" y="3" width="30" height="10" evaluationTime="Report" bold="true" hTextAlign="Left" vTextAlign="Middle">
+		<element kind="textField" uuid="cc220002-0000-0000-0000-000000000002" x="380" y="3" width="30" height="10" evaluationTime="Report" bold="true" hTextAlign="Left" vTextAlign="Middle">
 			<printWhenExpression><![CDATA[!Boolean.TRUE.equals($P{esExcel})]]></printWhenExpression>
 			<expression><![CDATA[" " + $V{PAGE_NUMBER}]]></expression>
 		</element>
 	</pageFooter>
-	<lastPageFooter height="140">
-		<element kind="rectangle" uuid="f496ccc5-002d-410f-a5f5-f630dd5c2162" x="40" y="20" width="200" height="100">
+	<lastPageFooter height="215">
+		<element kind="rectangle" uuid="f496ccc5-002d-410f-a5f5-f630dd5c2162" x="100" y="2" width="250" height="90">
 			<property name="com.jaspersoft.studio.unit.width" value="px"/>
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 		</element>
-		<element kind="rectangle" uuid="bfd2eb8d-ed2b-4bd8-9ef0-fd98ac422cd6" x="280" y="20" width="200" height="100">
+		<element kind="rectangle" uuid="bfd2eb8d-ed2b-4bd8-9ef0-fd98ac422cd6" x="410" y="2" width="250" height="90">
 			<property name="com.jaspersoft.studio.unit.width" value="px"/>
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 		</element>
-		<element kind="rectangle" uuid="a7feca72-ce0f-4bf1-b2f6-53dfc8ff7a27" x="520" y="20" width="200" height="100">
+		<element kind="rectangle" uuid="a7feca72-ce0f-4bf1-b2f6-53dfc8ff7a27" x="100" y="100" width="250" height="90">
 			<property name="com.jaspersoft.studio.unit.width" value="px"/>
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 		</element>
-		<element kind="staticText" uuid="cea7bf20-470e-4e42-a659-3d025afe1603" x="40" y="25" width="200" height="10" bold="true" hTextAlign="Center" vTextAlign="Top">
+		<element kind="rectangle" uuid="d8e01234-5678-49ab-8cde-f01234567890" x="410" y="100" width="250" height="90">
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="staticText" uuid="cea7bf20-470e-4e42-a659-3d025afe1603" x="100" y="7" width="250" height="10" bold="true" hTextAlign="Center" vTextAlign="Top">
 			<text><![CDATA[ELABORÓ]]></text>
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 		</element>
-		<element kind="staticText" uuid="9b4d3f5d-eac4-474e-97ed-b21e418a17e4" x="280" y="25" width="200" height="10" bold="true" hTextAlign="Center" vTextAlign="Top">
+		<element kind="staticText" uuid="e1f23456-789a-4bcd-9ef0-123456789abc" x="410" y="7" width="250" height="10" bold="true" hTextAlign="Center" vTextAlign="Top">
+			<text><![CDATA[ENTREGA]]></text>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="staticText" uuid="9b4d3f5d-eac4-474e-97ed-b21e418a17e4" x="100" y="105" width="250" height="10" bold="true" hTextAlign="Center" vTextAlign="Top">
 			<text><![CDATA[AUTORIZÓ]]></text>
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 		</element>
-		<element kind="staticText" uuid="23e7e41d-b303-4d54-b2a6-6c5aae91f2a9" x="520" y="25" width="200" height="10" bold="true" hTextAlign="Center" vTextAlign="Top">
+		<element kind="staticText" uuid="23e7e41d-b303-4d54-b2a6-6c5aae91f2a9" x="410" y="105" width="250" height="10" bold="true" hTextAlign="Center" vTextAlign="Top">
 			<text><![CDATA[RECIBIÓ]]></text>
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 		</element>
-		<element kind="textField" uuid="bb220001-0000-0000-0000-000000000001" x="40" y="70" width="200" height="14" hTextAlign="Center" vTextAlign="Middle">
-			<expression><![CDATA[($P{nomUsuarioResponsable} != null ? $P{nomUsuarioResponsable} : "") + ($P{matriculaResponsable} != null ? " " + $P{matriculaResponsable} : "")]]></expression>
+		<element kind="textField" uuid="bb220001-0000-0000-0000-000000000001" x="100" y="48" width="250" height="14" hTextAlign="Center" vTextAlign="Middle">
+			<expression><![CDATA[($P{nomUsuarioResponsable} != null ? $P{nomUsuarioResponsable} : "") + ($P{matriculaResponsable} != null ? " " + $P{matriculaResponsable} : "") + ($P{rolResponsable} != null ? " " + $P{rolResponsable} : "")]]></expression>
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 		</element>
-		<element kind="textField" uuid="bb220003-0000-0000-0000-000000000003" x="280" y="70" width="200" height="14" hTextAlign="Center" vTextAlign="Middle">
-			<expression><![CDATA[($P{nomUsuarioAutorizado} != null ? $P{nomUsuarioAutorizado} : "") + ($P{matriculaAutorizado} != null ? " " + $P{matriculaAutorizado} : "")]]></expression>
+		<element kind="textField" uuid="bb220003-0000-0000-0000-000000000003" x="100" y="146" width="250" height="14" hTextAlign="Center" vTextAlign="Middle">
+			<expression><![CDATA[($P{nomUsuarioAutorizado} != null ? $P{nomUsuarioAutorizado} : "") + ($P{matriculaAutorizado} != null ? " " + $P{matriculaAutorizado} : "") + ($P{rolAutorizado} != null ? " " + $P{rolAutorizado} : "")]]></expression>
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 		</element>
-		<element kind="line" uuid="aa110001-0000-0000-0000-000000000001" x="80" y="86" width="120" height="1">
+		<element kind="line" uuid="aa110001-0000-0000-0000-000000000001" x="140" y="64" width="170" height="1">
 			<pen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
 		</element>
-		<element kind="line" uuid="aa110002-0000-0000-0000-000000000002" x="320" y="86" width="120" height="1">
+		<element kind="line" uuid="aa110002-0000-0000-0000-000000000002" x="450" y="64" width="170" height="1">
 			<pen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
 		</element>
-		<element kind="line" uuid="aa110003-0000-0000-0000-000000000003" x="560" y="86" width="120" height="1">
+		<element kind="line" uuid="aa110003-0000-0000-0000-000000000003" x="140" y="162" width="170" height="1">
 			<pen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
 		</element>
-		<element kind="staticText" uuid="aa110004-0000-0000-0000-000000000004" x="40" y="89" width="200" height="10" hTextAlign="Center" vTextAlign="Top">
+		<element kind="line" uuid="f2a34567-89ab-4cde-8f01-23456789abcd" x="450" y="162" width="170" height="1">
+			<pen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+		</element>
+		<element kind="staticText" uuid="aa110004-0000-0000-0000-000000000004" x="100" y="67" width="250" height="10" hTextAlign="Center" vTextAlign="Top">
 			<text><![CDATA[Nutricionista Dietista]]></text>
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 		</element>
-		<element kind="staticText" uuid="aa110005-0000-0000-0000-000000000005" x="280" y="89" width="200" height="10" hTextAlign="Center" vTextAlign="Top">
-			<text><![CDATA[Jefe De Departamento De Nutrición Y Dietética]]></text>
+		<element kind="staticText" uuid="a3b45678-9abc-4def-8012-3456789abcde" x="410" y="67" width="250" height="10" hTextAlign="Center" vTextAlign="Top">
+			<text><![CDATA[Auxiliar de almacén]]></text>
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 		</element>
-		<element kind="staticText" uuid="aa110006-0000-0000-0000-000000000006" x="520" y="89" width="200" height="10" hTextAlign="Center" vTextAlign="Top">
+		<element kind="staticText" uuid="aa110005-0000-0000-0000-000000000005" x="100" y="165" width="250" height="10" hTextAlign="Center" vTextAlign="Top">
+			<text><![CDATA[Jefe de departamento de Nutrición y Dietética]]></text>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="staticText" uuid="aa110006-0000-0000-0000-000000000006" x="410" y="165" width="250" height="10" hTextAlign="Center" vTextAlign="Top">
 			<text><![CDATA[Proveedor]]></text>
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 		</element>
-		<element kind="staticText" uuid="aa110007-0000-0000-0000-000000000007" x="40" y="101" width="200" height="10" hTextAlign="Center" vTextAlign="Top">
-			<text><![CDATA[Nombre Y Firma]]></text>
+		<element kind="staticText" uuid="aa110007-0000-0000-0000-000000000007" x="100" y="79" width="250" height="10" hTextAlign="Center" vTextAlign="Top">
+			<text><![CDATA[Nombre y firma]]></text>
 		</element>
-		<element kind="staticText" uuid="aa110008-0000-0000-0000-000000000008" x="280" y="101" width="200" height="10" hTextAlign="Center" vTextAlign="Top">
-			<text><![CDATA[Nombre Y Firma]]></text>
+		<element kind="staticText" uuid="aa110008-0000-0000-0000-000000000008" x="410" y="79" width="250" height="10" hTextAlign="Center" vTextAlign="Top">
+			<text><![CDATA[Nombre y firma]]></text>
 		</element>
-		<element kind="staticText" uuid="aa110009-0000-0000-0000-000000000009" x="520" y="101" width="200" height="10" hTextAlign="Center" vTextAlign="Top">
-			<text><![CDATA[Nombre Y Firma]]></text>
+		<element kind="staticText" uuid="aa110009-0000-0000-0000-000000000009" x="100" y="177" width="250" height="10" hTextAlign="Center" vTextAlign="Top">
+			<text><![CDATA[Nombre y firma]]></text>
 		</element>
-		<element kind="textField" uuid="cc220003-0000-0000-0000-000000000003" x="330" y="128" width="70" height="10" bold="true" hTextAlign="Right" vTextAlign="Middle">
+		<element kind="staticText" uuid="b4c56789-0abc-4def-9012-3456789abcd0" x="410" y="177" width="250" height="10" hTextAlign="Center" vTextAlign="Top">
+			<text><![CDATA[Nombre, firma y razón social]]></text>
+		</element>
+		<element kind="textField" uuid="cc220003-0000-0000-0000-000000000003" x="310" y="199" width="70" height="10" bold="true" hTextAlign="Right" vTextAlign="Middle">
 			<printWhenExpression><![CDATA[!Boolean.TRUE.equals($P{esExcel})]]></printWhenExpression>
 			<expression><![CDATA[$V{PAGE_NUMBER} + " de "]]></expression>
 		</element>
-		<element kind="textField" uuid="cc220004-0000-0000-0000-000000000004" x="400" y="128" width="30" height="10" evaluationTime="Report" bold="true" hTextAlign="Left" vTextAlign="Middle">
+		<element kind="textField" uuid="cc220004-0000-0000-0000-000000000004" x="380" y="199" width="30" height="10" evaluationTime="Report" bold="true" hTextAlign="Left" vTextAlign="Middle">
 			<printWhenExpression><![CDATA[!Boolean.TRUE.equals($P{esExcel})]]></printWhenExpression>
 			<expression><![CDATA[" " + $V{PAGE_NUMBER}]]></expression>
 		</element>
 		<property name="com.jaspersoft.studio.unit.height" value="px"/>
 	</lastPageFooter>
-	<summary height="10" splitType="Stretch">
-		<property name="com.jaspersoft.studio.unit.height" value="px"/>
-	</summary>
 </jasperReport>

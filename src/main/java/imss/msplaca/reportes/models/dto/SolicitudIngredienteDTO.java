@@ -22,12 +22,13 @@ public class SolicitudIngredienteDTO {
     private String cveIngrediente;
     private String desIngrediente;
 
+    private String descUnidad;
+    
     private Long idPresentacion;
     private String desPresentacion;
     private String letraPresentacion;
 
     private Integer numCantidad;
-
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd/MM/yyyy")
     private LocalDate fecEntrega;
 

@@ -33,13 +33,16 @@ public class SolicitudProveedorDTO {
 	private Long idUsuarioResponsable;
 	private String nomUsuarioResponsable;
 	private String matriculaResponsable;
+	private String rolResponsable;
 
 	private Long idUsuarioAutorizado;
 	private String nomUsuarioAutorizado;
 	private String matriculaAutorizado;
-	private Long idProveedor;
+	private String rolAutorizado;
+	
 
-
+	private String fechaRegistro;
+	private String fechaEntrega;
 
 
 

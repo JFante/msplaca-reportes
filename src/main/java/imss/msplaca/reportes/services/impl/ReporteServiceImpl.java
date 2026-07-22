@@ -7,12 +7,10 @@ import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -75,7 +73,6 @@ public class ReporteServiceImpl implements ReporteService {
 	private final ReporteOrdenCompraMapper reporteOrdenCompraMapper;
 	private final ReporteMinutaDesarrolladaRacionMapper reporteMinutaDesarrolladaRacionMapper;
 	
-	
 	@Override
 	public RespuestaGenerica<SolicitudProveedorDTO> consultarDatosSolicitudExtraordinariaProveedor(Long idSolicitudProveedor) {
 		log.info("consultarDatosSolicitudExtraordinariaProveedor {} ", idSolicitudProveedor);
@@ -85,14 +82,10 @@ public class ReporteServiceImpl implements ReporteService {
 		}
 		
 		var ingredientesSolicitud = solicitudProveedorMapper.obtenerIngredientesPorSolicitud(idSolicitudProveedor);
-		var fechasEntrega = obtenerFechasEntrega(ingredientesSolicitud);
-
-		List<SolicitudIngredienteDTO> ingredientesRepote = obtenerIngredientesPorDia(ingredientesSolicitud, fechasEntrega);
+		List<SolicitudIngredienteDTO> ingredientesRepote = this.obtenerIngredientesTotales(ingredientesSolicitud);
 		solicitudProveedor.setIngredientesSolicitud(ingredientesSolicitud);
 
 		solicitudProveedor.setIngredientesSolicitudReporte(ingredientesRepote);
-		solicitudProveedor.setFechaInicio(fechasEntrega.get(Constantes.INDEX_MARTES));
-		solicitudProveedor.setFechaFin(fechasEntrega.get(Constantes.INDEX_LUNES));
 		solicitudProveedor.setCoordinacion(this.obtenerCoordinacionUnidadMedica(solicitudProveedor.getIdUmf()));
 		return new RespuestaGenerica<>(true, "Solicitud encontrada", solicitudProveedor);
 	}
@@ -180,17 +173,12 @@ public class ReporteServiceImpl implements ReporteService {
 		return cveReporte + cveUnidad + anioActual + cveConsecutivo;
 	}
 
-	
 	@Override
 	public byte[] obtenerReporteSolicitudExtraordinariaProveedor(Long idSolicitudProveedor,Integer idFormato) {
 		log.info("obtenerReporteSolicitudExtraordinariaProveedor {}  {} ", idSolicitudProveedor, idFormato);
 
 		var solicitudProveedor = solicitudProveedorMapper.buscarSolicitudDetallePorId(idSolicitudProveedor);
 		var ingredientesSolicitud = solicitudProveedorMapper.obtenerIngredientesPorSolicitud(idSolicitudProveedor);
-		var fechasEntrega = obtenerFechasEntrega(ingredientesSolicitud);
-
-		solicitudProveedor.setFechaInicio(fechasEntrega.get(Constantes.INDEX_MARTES));
-		solicitudProveedor.setFechaFin(fechasEntrega.get(Constantes.INDEX_LUNES));
 		solicitudProveedor.setCoordinacion(this.obtenerCoordinacionUnidadMedica(solicitudProveedor.getIdUmf()));
 
 		byte[] bytesReporte = null;
@@ -210,15 +198,17 @@ public class ReporteServiceImpl implements ReporteService {
 			parameters.put("coordinacion", solicitudProveedor.getCoordinacion());
 			parameters.put("nomUsuarioResponsable", solicitudProveedor.getNomUsuarioResponsable());
 			parameters.put("matriculaResponsable", solicitudProveedor.getMatriculaResponsable());
+			parameters.put("rolResponsable", solicitudProveedor.getRolResponsable());
+			
 			parameters.put("nomUsuarioAutorizado", solicitudProveedor.getNomUsuarioAutorizado());
 			parameters.put("matriculaAutorizado", solicitudProveedor.getMatriculaAutorizado());
+			parameters.put("rolAutorizado", solicitudProveedor.getRolAutorizado());
 			parameters.put("esExcel", FormatoReporte.XLSX.getId() == idFormato);
 
-			parameters.put("fechasEntrega", fechasEntrega);
-			parameters.put("fechaInicio", solicitudProveedor.getFechaInicio());
-			parameters.put("fechaFin", solicitudProveedor.getFechaFin());
+			parameters.put("fechaRegistro", solicitudProveedor.getFechaRegistro());
+			parameters.put("fechaEntrega", solicitudProveedor.getFechaEntrega());
 
-			List<SolicitudIngredienteDTO> ingredientesReporte = obtenerIngredientesPorDia(ingredientesSolicitud, fechasEntrega);
+			List<SolicitudIngredienteDTO> ingredientesReporte = this.obtenerIngredientesTotales(ingredientesSolicitud);
 			JRBeanCollectionDataSource dataSource = new JRBeanCollectionDataSource(ingredientesReporte);
 			JasperPrint jasperPrint = JasperFillManager.fillReport(jasperStream, parameters, dataSource);
 			bytesReporte=exportarReporte(jasperPrint, idFormato);
@@ -232,61 +222,13 @@ public class ReporteServiceImpl implements ReporteService {
 
 
 	/***
-	 * Arma las fechas de entrega por columna, en el mismo orden fijo de las 9
-	 * columnas del reporte: MARTES, MIÉRCOLES, JUEVES, VIERNES, SÁBADO+DOM
-	 * (combinado), SÁBADO (individual, columna sin nombre), DOMINGO (individual,
-	 * columna sin nombre), LUNES, SEMANA. Se parte de la fecha de entrega más
-	 * baja de los ingredientes de la solicitud y se calcula el martes de esa
-	 * semana (Tue→Mon); el resto de los días se suman de forma consecutiva a
-	 * partir de ese martes. SEMANA siempre va vacío (no es una fecha).
-	 *
 	 * @param ingredientes
 	 * @return
 	 */
-	private List<String> obtenerFechasEntrega(List<SolicitudIngredienteDTO> ingredientes) {
+	private List<SolicitudIngredienteDTO> obtenerIngredientesTotales(List<SolicitudIngredienteDTO> ingredientes) {
+		List<SolicitudIngredienteDTO> ingredientesTotales = new ArrayList<>();
 
-		LocalDate fechaMasBaja = ingredientes.stream().map(SolicitudIngredienteDTO::getFecEntrega)
-				.filter(Objects::nonNull).min(LocalDate::compareTo).orElse(null);
-
-		if (fechaMasBaja == null) {
-			return Arrays.asList("", "", "", "", "", "", "", "", "");
-		}
-
-		LocalDate martes = fechaUtilService.calcularMartesDeFecha(fechaMasBaja);
-
-		LocalDate fecMiercoles = martes.plusDays(1);
-		LocalDate fecJueves = martes.plusDays(2);
-		LocalDate fecViernes = martes.plusDays(3);
-		LocalDate fecSabado = martes.plusDays(4);
-		LocalDate fecDomingo = martes.plusDays(5);
-		LocalDate fecLunes = martes.plusDays(6);
-
-		return List.of(
-			fechaUtilService.convertirLocalDateACadena(martes, Constantes.FORMATO_DD_MM_YYYY), // MARTES
-			fechaUtilService.convertirLocalDateACadena(fecMiercoles, Constantes.FORMATO_DD_MM_YYYY), // MIÉRCOLES
-			fechaUtilService.convertirLocalDateACadena(fecJueves, Constantes.FORMATO_DD_MM_YYYY), // JUEVES
-			fechaUtilService.convertirLocalDateACadena(fecViernes, Constantes.FORMATO_DD_MM_YYYY), // VIERNES
-			fechaUtilService.convertirLocalDateACadena(fecSabado, Constantes.FORMATO_DD_MM_YYYY) + " y " + fechaUtilService.convertirLocalDateACadena(fecDomingo, Constantes.FORMATO_DD_MM_YYYY), // SÁBADO+DOM
-			fechaUtilService.convertirLocalDateACadena(fecSabado, Constantes.FORMATO_DD_MM_YYYY), // sin nombre 1 (SÁBADO)
-			fechaUtilService.convertirLocalDateACadena(fecDomingo, Constantes.FORMATO_DD_MM_YYYY), // sin nombre 2 (DOMINGO)
-			fechaUtilService.convertirLocalDateACadena(fecLunes, Constantes.FORMATO_DD_MM_YYYY), // LUNES
-			"" // SEMANA
-		);
-	}
-	/***
-	 * Agrupa las filas de la solicitud por ingrediente+presentación (puede haber
-	 * varias filas para el mismo ingrediente si tiene entregas en distintas
-	 * fechas) y calcula, para cada uno, la cantidad solicitada por columna de
-	 * día, validando contra las fechas exactas de {@code fechasEntrega}
-	 * (obtenidas con {@link #obtenerFechasEntrega(List)}).
-	 *
-	 * @param ingredientes
-	 * @param fechasEntrega
-	 * @return
-	 */
-	private List<SolicitudIngredienteDTO> obtenerIngredientesPorDia(List<SolicitudIngredienteDTO> ingredientes, List<String> fechasEntrega) {
-
-		if (ingredientes == null || ingredientes.isEmpty()) {
+		if (CollectionUtils.isEmpty(ingredientes)) {
 			return List.of();
 		}
 
@@ -296,12 +238,12 @@ public class ReporteServiceImpl implements ReporteService {
 						LinkedHashMap::new,
 						Collectors.toList()));
 
-		List<SolicitudIngredienteDTO> ingredientesReporte= new ArrayList<>();
-
 		for (List<SolicitudIngredienteDTO> ingrediente : mapIngredientesUnicos.values()) {
 			SolicitudIngredienteDTO fila = ingrediente.get(0);
+			int cantidadTotalIngrediente = ingrediente.stream()
+					.mapToInt(f -> f.getNumCantidad() == null ? 0 : f.getNumCantidad()).sum();
 
-			ingredientesReporte.add(SolicitudIngredienteDTO.builder()
+			ingredientesTotales.add(SolicitudIngredienteDTO.builder()
 					.idSolicitudIngrediente(fila.getIdSolicitudIngrediente())
 					.idIngrediente(fila.getIdIngrediente())
 					.cveIngrediente(fila.getCveIngrediente())
@@ -309,79 +251,14 @@ public class ReporteServiceImpl implements ReporteService {
 					.idPresentacion(fila.getIdPresentacion())
 					.desPresentacion(fila.getDesPresentacion())
 					.letraPresentacion(fila.getLetraPresentacion())
-
-					.numCantidad(fila.getNumCantidad())
-
-					.fecEntrega(null)
-
 					.idGrupoIngrediente(fila.getIdGrupoIngrediente())
 					.desGrupoIngrediente(fila.getDesGrupoIngrediente())
 					.letraGrupoIngrediente(fila.getLetraGrupoIngrediente())
-
-					.numCantidadPorDia(calcularCantidadPorDia(ingrediente, fechasEntrega))
+					.numCantidad(cantidadTotalIngrediente)
+					.descUnidad(fila.getDescUnidad())
 					.build());
 		}
-
-		return ingredientesReporte;
-	}
-
-	/***
-	 * Suma, por fecha exacta de entrega, la cantidad solicitada en las filas de
-	 * un mismo ingrediente+presentación y arma la lista en el orden fijo de las
-	 * 9 columnas de cantidad del reporte: MARTES, MIÉRCOLES, JUEVES, VIERNES,
-	 * SÁBADO+DOM, (sin nombre 1), (sin nombre 2), LUNES, SEMANA. Se valida
-	 * contra las fechas de {@code fechasEntrega} (la misma lista devuelta por
-	 * {@link #obtenerFechasEntrega(List)}) en lugar de solo el día de la
-	 * semana, para no mezclar fechas de semanas distintas. SÁBADO+DOM suma
-	 * lo entregado en sábado y domingo (igual que la fecha combinada
-	 * que se muestra en esa columna). Las 2 columnas sin nombre (índices 5 y
-	 * 6) reciben, respectivamente, lo entregado solo en sábado y solo en
-	 * domingo. SEMANA (índice 8) es la suma de MARTES+MIÉRCOLES+JUEVES+
-	 * VIERNES+SÁBADO+DOMINGO+LUNES (índices 0,1,2,3,5,6,7), sin contar el
-	 * combinado especial del índice 4 para no duplicar sábado/domingo.
-	 *
-	 * @param filasIngrediente
-	 * @param fechasEntrega
-	 * @return
-	 */
-	private List<Integer> calcularCantidadPorDia(List<SolicitudIngredienteDTO> filasIngrediente, List<String> fechasEntrega) {
-		List<Integer> cantidadPorDia = new ArrayList<>(Collections.nCopies(Constantes.NUM_COLUMNAS_CANTIDAD_POR_DIA, 0));
-
-		LocalDate fecLunes = fechaUtilService.convertirCadenaALocalDate(fechasEntrega.get(Constantes.INDEX_LUNES), Constantes.FORMATO_DD_MM_YYYY);
-		LocalDate fecDomingo = fecLunes != null ? fecLunes.minusDays(1) : null;
-		LocalDate fecSabado = fecLunes != null ? fecLunes.minusDays(2) : null;
-
-		Map<LocalDate, Integer> indicePorFecha = new HashMap<>();
-		indicePorFecha.put(fechaUtilService.convertirCadenaALocalDate(fechasEntrega.get(Constantes.INDEX_MARTES), Constantes.FORMATO_DD_MM_YYYY), Constantes.INDEX_MARTES);
-		indicePorFecha.put(fechaUtilService.convertirCadenaALocalDate(fechasEntrega.get(Constantes.INDEX_MIERCOLES), Constantes.FORMATO_DD_MM_YYYY), Constantes.INDEX_MIERCOLES);
-		indicePorFecha.put(fechaUtilService.convertirCadenaALocalDate(fechasEntrega.get(Constantes.INDEX_JUEVES), Constantes.FORMATO_DD_MM_YYYY), Constantes.INDEX_JUEVES);
-		indicePorFecha.put(fechaUtilService.convertirCadenaALocalDate(fechasEntrega.get(Constantes.INDEX_VIERNES), Constantes.FORMATO_DD_MM_YYYY), Constantes.INDEX_VIERNES);
-		indicePorFecha.put(fecSabado, Constantes.INDEX_SABADO); // sin nombre 1 (SÁBADO individual)
-		indicePorFecha.put(fecDomingo, Constantes.INDEX_DOMINGO); // sin nombre 2 (DOMINGO individual)
-		indicePorFecha.put(fecLunes, Constantes.INDEX_LUNES);
-		indicePorFecha.remove(null);
-
-		for (SolicitudIngredienteDTO fila : filasIngrediente) {
-			if (fila.getFecEntrega() == null) {
-				continue;
-			}
-			int cantidad = fila.getNumCantidad() != null ? fila.getNumCantidad() : 0;
-
-			Integer indice = indicePorFecha.get(fila.getFecEntrega());
-			if (indice != null) {
-				cantidadPorDia.set(indice, cantidadPorDia.get(indice) + cantidad);
-			}
-
-			if (fila.getFecEntrega().equals(fecSabado) || fila.getFecEntrega().equals(fecDomingo)) {
-				cantidadPorDia.set(Constantes.INDEX_SABADO_DOMINGO, cantidadPorDia.get(Constantes.INDEX_SABADO_DOMINGO) + cantidad);
-			}
-		}
-
-		int semana = cantidadPorDia.get(Constantes.INDEX_MARTES) + cantidadPorDia.get(Constantes.INDEX_MIERCOLES) + cantidadPorDia.get(Constantes.INDEX_JUEVES) + cantidadPorDia.get(Constantes.INDEX_VIERNES)
-				+ cantidadPorDia.get(Constantes.INDEX_SABADO) + cantidadPorDia.get(Constantes.INDEX_DOMINGO) + cantidadPorDia.get(Constantes.INDEX_LUNES);
-		cantidadPorDia.set(Constantes.INDEX_SEMANA, semana); // suma de todos los días sin contar el combinado especial (INDEX_SABADO_DOMINGO)
-
-		return cantidadPorDia;
+		return ingredientesTotales;
 	}
 
     @Override

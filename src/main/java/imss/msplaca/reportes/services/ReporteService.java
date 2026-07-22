@@ -11,7 +11,6 @@ public interface ReporteService {
 
 	RespuestaGenerica<SolicitudProveedorDTO> consultarDatosSolicitudExtraordinariaProveedor(Long idSolicitudProveedor);
 
-
 	byte[] obtenerReporteSolicitudExtraordinariaProveedor(Long idSolicitudProveedor, Integer idFormato);
 
 	byte[] obtenerReporteOrdenCompra(OrdenReporteRequest request, UsuarioClaims usuarioClaims);

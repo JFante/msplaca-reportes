@@ -23,4 +23,8 @@ public interface ReporteUtilService {
 
 	List<String> obtenerDatosPruebaMinutas();
 
+	List<String> obtenerFechasEntrega(List<SolicitudIngredienteDTO> ingredientes);
+
+	List<SolicitudIngredienteDTO> obtenerIngredientesPorDia(List<SolicitudIngredienteDTO> ingredientes, List<String> fechasEntrega);
+
 }

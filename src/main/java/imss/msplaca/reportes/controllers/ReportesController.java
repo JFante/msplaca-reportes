@@ -33,7 +33,6 @@ public class ReportesController {
 
 	private final ReporteService reporteService;
 
-
 	@GetMapping("/consulta-solicitud-extraordinaria/{idSolicitudProveedor}")
 	@Operation(summary = "consultar los Datos para el reporte de Solicitud Extraordinaria Proveedor")
 	public ResponseEntity<RespuestaGenerica<SolicitudProveedorDTO>> consultarDatosSolicitudExtraordinariaProveedor(
