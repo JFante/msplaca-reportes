@@ -30,4 +30,6 @@ public interface FechaUtilService {
 
 	List<PeriodoFechasDTO> obtenerPeriodosSemanales(String fechaInicio, String fechaFin, String formato);
 
+	Integer obtenerAnioActual();
+
 }

@@ -33,7 +33,6 @@ import imss.msplaca.reportes.models.dto.ReporteDto;
 import imss.msplaca.reportes.models.dto.SolicitudIngredienteDTO;
 import imss.msplaca.reportes.models.dto.SolicitudProveedorDTO;
 import imss.msplaca.reportes.models.request.OrdenReporteRequest;
-import imss.msplaca.reportes.models.response.AdjuntoDto;
 import imss.msplaca.reportes.repository.mapper.CatalogoMapper;
 import imss.msplaca.reportes.repository.mapper.ReporteMapper;
 import imss.msplaca.reportes.repository.mapper.ReporteMinutaDesarrolladaRacionMapper;
@@ -90,28 +89,8 @@ public class ReporteServiceImpl implements ReporteService {
 		return new RespuestaGenerica<>(true, "Solicitud encontrada", solicitudProveedor);
 	}
 
-	public RespuestaGenerica<AdjuntoDto> guardarOrdenReporte(OrdenReporteRequest request, UsuarioClaims usuarioClaims) {
-		log.info("guardarOrdenReporte {}", request);
-		TipoReporte tipoReporte = obtenerTipoReporte(request.getIdReporte());
-		ReporteDto reporte = guardarDatosReporte(request, usuarioClaims);
-		String extension = FormatoReporte.XLSX.getId() == request.getIdFormato() ? FormatoReporte.XLSX.getExtension() : FormatoReporte.PDF.getExtension();
-
-		AdjuntoDto adjunto = new AdjuntoDto();
-		adjunto.setNombreAdjunto(tipoReporte.getDesTipoReporte() + " " + reporte.getDesFolio() + "." + extension);
-
-		if (TipoReporte.REPORTE_ORDEN_COMPRA.getIdTipoReporte().equals(request.getIdReporte())) {
-			adjunto.setAdjuntoBase64(obtenerReporteOrdenCompra(request, usuarioClaims));
-		} else if (TipoReporte.REPORTE_REQUISICION_INTERNA.getIdTipoReporte().equals(request.getIdReporte())) {
-			adjunto.setAdjuntoBase64(obtenerReporteRequisicionInterna(request, usuarioClaims));
-		} else if (TipoReporte.REPORTE_MINUTAS_DESARROLLADAS_POR_RACION.getIdTipoReporte().equals(request.getIdReporte())) {
-			adjunto.setAdjuntoBase64(obtenerReporteMinutasPorRacion(request, usuarioClaims));
-		}
-
-		return new RespuestaGenerica<>(true, "Reporte guardado", adjunto);
-	}
-
 	/***
-	 * 
+	 *
 	 * @param request
 	 * @param usuarioClaims
 	 * @return
@@ -119,20 +98,44 @@ public class ReporteServiceImpl implements ReporteService {
 	private ReporteDto guardarDatosReporte(OrdenReporteRequest request, UsuarioClaims usuarioClaims) {
 		Long consecutivo = reporteMapper.obtenerSiguienteConsecutivo(request.getIdReporte(), String.format("%02d", LocalDate.now().getYear() % 100));
 		Long idUsuarioSesion = usuarioClaims.getIdUsuario();
+		Integer numAnio = fechaUtilService.obtenerAnioActual();
 		ReporteDto reporte = ReporteDto.builder()
-				.desFolio(generarFolio(request.getIdReporte(), request.getIdUnidad(), consecutivo))
-				.idUmf(request.getIdOoad())
+				.desFolio(generarFolio(request.getIdReporte(), request.getIdUnidad(), request.getIdServicio(), consecutivo))
+				.idUmf(request.getIdUnidad())
 				.idServicio(request.getIdServicio())
 				.idTipoReporte(request.getIdReporte())
 				.numConsecutivo(consecutivo)
-				.numAnio(request.getNumAnio())
+				.numAnio(numAnio)
 				.idPeriodo(request.getIdPeriodo())
+				.fechaInicio(request.getFechaInicio())
+				.fechaFin(request.getFechaFin())
 				.indActivo(true)
 				.idUsuarioAlta(idUsuarioSesion)
 				.build();
 
 		reporteMapper.insert(reporte);
 		return reporte;
+	}
+
+	/***
+	 * Busca si ya existe un reporte con la misma combinación de tipo de
+	 * reporte, umf, servicio, año y periodo (fechaInicio/fechaFin), para
+	 * reutilizar su folio en vez de generar uno nuevo.
+	 *
+	 * @param request
+	 * @return el reporte ya existente, o null si no hay coincidencia
+	 */
+	private ReporteDto obtenerReporteExistente(OrdenReporteRequest request) {
+		Integer numAnio = fechaUtilService.obtenerAnioActual();
+		ReporteDto filtro = ReporteDto.builder()
+				.idTipoReporte(request.getIdReporte())
+				.idUmf(request.getIdUnidad())
+				.idServicio(request.getIdServicio())
+				.numAnio(numAnio)
+				.fechaInicio(request.getFechaInicio())
+				.fechaFin(request.getFechaFin())
+				.build();
+		return reporteMapper.buscarReporteExistente(filtro);
 	}
 
 	/***
@@ -150,12 +153,16 @@ public class ReporteServiceImpl implements ReporteService {
 	 * Folio = clave del reporte (3) + clave presupuestal de la unidad (12) +
 	 * año actual (2) + consecutivo (2).
 	 *
+	 * Para requisición interna se agrega además la clave de servicio (2), ya
+	 * que ese reporte asigna un folio por cada ciclo semanal + servicio.
+	 *
 	 * @param idReporte
 	 * @param idUnidad
+	 * @param idServicio
 	 * @param consecutivo
 	 * @return
 	 */
-	private String generarFolio(Long idReporte, Long idUnidad, Long consecutivo) {
+	private String generarFolio(Long idReporte, Long idUnidad, Long idServicio, Long consecutivo) {
 
 		TipoReporte tipoReporte = obtenerTipoReporte(idReporte);
 
@@ -170,7 +177,17 @@ public class ReporteServiceImpl implements ReporteService {
 		String anioActual = String.format("%02d", LocalDate.now().getYear() % 100);
 		String cveConsecutivo = String.format("%02d", consecutivo);
 
-		return cveReporte + cveUnidad + anioActual + cveConsecutivo;
+		String folio = cveReporte + cveUnidad + anioActual + cveConsecutivo;
+
+		if (TipoReporte.REPORTE_REQUISICION_INTERNA.equals(tipoReporte)) {
+			var servicio = catalogoMapper.buscarServicioPorId(idServicio);
+			if (servicio == null || StringUtils.isBlank(servicio.clave())) {
+				throw new IllegalArgumentException("Servicio no encontrado para id: " + idServicio);
+			}
+			folio += servicio.clave();
+		}
+
+		return folio;
 	}
 
 	@Override
@@ -239,7 +256,7 @@ public class ReporteServiceImpl implements ReporteService {
 						Collectors.toList()));
 
 		for (List<SolicitudIngredienteDTO> ingrediente : mapIngredientesUnicos.values()) {
-			SolicitudIngredienteDTO fila = ingrediente.get(0);
+			SolicitudIngredienteDTO fila = ingrediente.getFirst();
 			int cantidadTotalIngrediente = ingrediente.stream()
 					.mapToInt(f -> f.getNumCantidad() == null ? 0 : f.getNumCantidad()).sum();
 
@@ -383,7 +400,7 @@ public class ReporteServiceImpl implements ReporteService {
 			for (PeriodoFechasDTO periodo : periodosSemanales) {
 				request.setFechaInicio(periodo.getFechaInicio());
 				request.setFechaFin(periodo.getFechaFin());
-				jasperPrints.add(generarJasperPrintRequisicionInterna(request,usuarioClaims));
+				jasperPrints.add(generarJasperPrintRequisicionInterna(request, usuarioClaims));
 			}
 
 			List<ExporterInputItem> exporterItems = jasperPrints.stream()
@@ -406,16 +423,21 @@ public class ReporteServiceImpl implements ReporteService {
 	 * Genera el JasperPrint de la requisición interna para el periodo semanal
 	 * (fechaInicio/fechaFin) actualmente seteado en el request.
 	 *
+	 * Si ya existe un reporte con la misma combinación de tipo de reporte,
+	 * umf, servicio, año y periodo, se reutiliza su folio en vez de generar
+	 * uno nuevo.
+	 *
 	 * @param request request con fechaInicio/fechaFin del periodo ya seteados
-	 * @param reporte datos del folio ya generado, reutilizados para todos los periodos
 	 * @return JasperPrint con el reporte llenado para ese periodo
 	 */
 	private JasperPrint generarJasperPrintRequisicionInterna(OrdenReporteRequest request,UsuarioClaims usuarioClaims) throws JRException {
 		log.info("generarJasperPrintRequisicionInterna {} ", request);
-		
-		// aqui va ser un folio por combinacion de fechas
-		var reporte = this.guardarDatosReporte(request, usuarioClaims);
-		
+
+		ReporteDto reporte = obtenerReporteExistente(request);
+		if (reporte == null) {
+			reporte = this.guardarDatosReporte(request, usuarioClaims);
+		}
+
 		List<LinkedHashMap<String, Object>> resumenMinutaSemana = reporteRequisionInternaMapper.obtenerResumenMinutaSemana(request);
 		List<GrupoIngredienteDTO> gruposIngredientes = reporteRequisionInternaMapper.obtenerGruposIngrediente(request);
 

@@ -139,4 +139,9 @@ public class FechaUtilServiceImpl implements FechaUtilService {
 		return periodos;
 	}
 
+	@Override
+	public Integer obtenerAnioActual() {
+		return LocalDate.now().getYear();
+	}
+
 }

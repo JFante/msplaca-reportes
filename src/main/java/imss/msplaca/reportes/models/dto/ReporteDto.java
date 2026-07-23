@@ -24,7 +24,9 @@ public class ReporteDto {
     private Integer numAnio;
     private LocalDateTime fecGeneracion;
     private LocalDate fecMinuta;
-    
+    private String fechaInicio;
+    private String fechaFin;
+
     private Boolean indActivo;
     private Long idUsuarioAlta;
     private LocalDateTime stpAltaRegistro;
