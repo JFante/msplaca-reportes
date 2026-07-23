@@ -34,8 +34,7 @@ public interface SolicitudProveedorMapper {
                    sp.id_proveedor AS idProveedor,
 
 			       TO_CHAR(sp.fecha_solicitud, 'DD/MM/YYYY') AS fechaRegistro,
-				   TO_CHAR(COALESCE(sp.stp_modifica, sp.stp_alta), 'DD/MM/YYYY') AS fechaEntrega,
-
+			       TO_CHAR(sp.fecha_entrega, 'DD/MM/YYYY') AS fechaEntrega,
                    sp.stp_solicitud_aprobada AS fecSolicitudAprobada,
                    COALESCE(sp.stp_modifica, sp.stp_alta) AS ultimaActualizacion
 
