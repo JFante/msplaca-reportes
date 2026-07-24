@@ -28,6 +28,7 @@
 	<field name="unidadIngrediente" class="java.lang.String"/>
 	<field name="letraGrupoIngrediente" class="java.lang.String"/>
 	<field name="letraUnidadGrupoIngrediente" class="java.lang.String"/>
+	<field name="letraPresentacionGrupoIngrediente" class="java.lang.String"/>
 	<field name="numCantidadPorDia" class="java.util.List"/>
 	<group name="grupoCategoria">
 		<expression><![CDATA[$F{idGrupoIngrediente}]]></expression>
@@ -45,7 +46,7 @@
 					</box>
 				</element>
 				<element kind="textField" uuid="cf115a22-6c36-4b11-9a12-260f0eec40b8" mode="Opaque" x="107" y="0" width="25" height="16" backcolor="#EDEFF2" bold="true" hTextAlign="Center" vTextAlign="Middle">
-					<expression><![CDATA[$F{letraGrupoIngrediente} != null ? $F{letraGrupoIngrediente} : ""]]></expression>
+					<expression><![CDATA[$F{letraUnidadGrupoIngrediente} != null ? $F{letraUnidadGrupoIngrediente} : ""]]></expression>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					<box>
@@ -54,7 +55,7 @@
 					</box>
 				</element>
 				<element kind="textField" uuid="d2a9f000-0000-0000-0000-00000000f000" mode="Opaque" x="132" y="0" width="26" height="16" backcolor="#EDEFF2" bold="true" hTextAlign="Center" vTextAlign="Middle">
-					<expression><![CDATA[$F{letraUnidadGrupoIngrediente} != null ? $F{letraUnidadGrupoIngrediente} : ""]]></expression>
+					<expression><![CDATA[$F{letraPresentacionGrupoIngrediente} != null ? $F{letraPresentacionGrupoIngrediente} : ""]]></expression>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<box>
 						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -497,7 +498,7 @@ DOM+LUN]]></text>
 				</box>
 			</element>
 			<element kind="textField" uuid="4c968b2f-909f-417b-aa6b-8add30798251" stretchType="ElementGroupHeight" x="107" y="0" width="25" height="16" hTextAlign="Center" vTextAlign="Middle">
-				<expression><![CDATA[$F{letraPresentacion}]]></expression>
+				<expression><![CDATA[$F{unidadIngrediente} != null ? $F{unidadIngrediente} : ""]]></expression>
 				<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -510,7 +511,7 @@ DOM+LUN]]></text>
 				</box>
 			</element>
 			<element kind="textField" uuid="d2a8f000-0000-0000-0000-00000000f000" stretchType="ElementGroupHeight" x="132" y="0" width="26" height="16" hTextAlign="Center" vTextAlign="Middle">
-				<expression><![CDATA[$F{unidadIngrediente} != null ? $F{unidadIngrediente} : ""]]></expression>
+				<expression><![CDATA[$F{letraPresentacion}]]></expression>
 				<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>

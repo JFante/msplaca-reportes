@@ -32,10 +32,11 @@ public class IngredienteDTO {
 
     private Long idGrupoIngrediente;
     private String desGrupoIngrediente;
+    private String cveGrupo;
     private String presentacionGrupo;
     private String letraGrupoIngrediente;
-    // dummy, ajustar query despues
     private String letraUnidadGrupoIngrediente;
+    private String letraPresentacionGrupoIngrediente;
 
     //va por orden
     private List<Integer> numCantidadPorDia;

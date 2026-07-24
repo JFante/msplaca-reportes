@@ -181,10 +181,12 @@ public interface ReporteOrdenCompraMapper {
 
     @Select("""
             SELECT
+                DISTINCT
                 pgi.id_grupo_ingrediente AS idGrupoIngrediente,
                 pgi.descripcion_grupo AS desGrupoIngrediente,
-                UPPER(LEFT(pgi.descripcion_grupo, 1)) AS letraGrupoIngrediente,
-                'G' AS letraUnidadGrupoIngrediente
+                pgi.cve_grupo AS cveGrupo,
+                UPPER(LEFT(ppi2.descripcion_unidad, 1)) AS letraUnidadGrupoIngrediente,
+                UPPER(LEFT(pei.descripcion_presentacion, 1)) AS letraPresentacionGrupoIngrediente
             FROM planeacion.minuta_variedad me
             INNER JOIN planeacion.periodo_dia d ON me.id_periodo_dia = d.id_periodo_dia
             INNER JOIN catalogo.periodo_planeacion pl ON pl.id_periodo_planeacion = d.id_periodo_planeacion
@@ -198,26 +200,29 @@ public interface ReporteOrdenCompraMapper {
             INNER JOIN catalogo.ingrediente t ON t.id_ingrediente = pui.id_ingrediente
             INNER JOIN receta.ingrediente_presentacion ppi2 ON ppi2.id_ingrediente = t.id_ingrediente
             INNER JOIN catalogo.grupo_ingrediente pgi ON ppi2.id_grupo_ingrediente = pgi.id_grupo_ingrediente
+            INNER JOIN catalogo.presentacion_ingrediente pei ON ppi2.id_presentacion = pei.id_presentacion
             WHERE
                 d.fecha BETWEEN TO_DATE(#{r.fechaInicio}, 'DD/MM/YYYY') AND TO_DATE(#{r.fechaFin}, 'DD/MM/YYYY')
                 AND me.id_umf = #{r.idUnidad}
                 AND pa.ind_activo = true
             GROUP BY
                 pgi.id_grupo_ingrediente,
-                pgi.descripcion_grupo
+                UPPER(LEFT(ppi2.descripcion_unidad, 1)),
+                UPPER(LEFT(pei.descripcion_presentacion, 1))
             ORDER BY
-                pgi.descripcion_grupo ASC
+                UPPER(LEFT(ppi2.descripcion_unidad, 1)) ASC
             """)
     List<GrupoIngredienteDTO> obtenerGruposIngrediente(@Param("r") OrdenReporteRequest request);
 
     @Select("""
             WITH platillos AS (
                 SELECT
-                    t.id_ingrediente AS id_ingrediente,
+                    t.id_ingrediente,
                     t.descripcion_ingrediente AS ingrediente,
+                    t.ind_sin_redondeo,
                     UPPER(LEFT(ppi3.descripcion_presentacion, 1)) AS presentacion,
                     d.dia_semana AS dia,
-                    pui.num_porcion AS num_porcion,
+                    pui.num_porcion,
                     COALESCE((
                         SELECT SUM(pa2.num_racion_platillo)
                         FROM planeacion.minuta_variedad me1
@@ -246,6 +251,7 @@ public interface ReporteOrdenCompraMapper {
                 GROUP BY
                     t.id_ingrediente,
                     t.descripcion_ingrediente,
+                    t.ind_sin_redondeo,
                     ppi3.descripcion_presentacion,
                     d.id_periodo_dia,
                     d.dia_semana,
@@ -260,31 +266,31 @@ public interface ReporteOrdenCompraMapper {
                     ingrediente,
                     presentacion,
                     dia,
-                    ROUND(suma_racion_platillo * num_porcion) AS total
+                    CASE
+                        WHEN COALESCE(ind_sin_redondeo, FALSE) = TRUE
+                            THEN suma_racion_platillo * num_porcion
+                        ELSE ROUND(suma_racion_platillo * num_porcion)
+                    END AS total
                 FROM platillos
             )
             SELECT
                 id_ingrediente,
                 ingrediente,
                 presentacion,
-                'U' AS "unidadIngrediente",
                 COALESCE(SUM(total) FILTER (WHERE dia = 'MARTES'), 0) AS martes,
                 COALESCE(SUM(total) FILTER (WHERE dia = 'MIERCOLES'), 0) AS miercoles,
                 COALESCE(SUM(total) FILTER (WHERE dia = 'JUEVES'), 0) AS jueves,
                 COALESCE(SUM(total) FILTER (WHERE dia = 'VIERNES'), 0) AS viernes,
-                (COALESCE(SUM(total) FILTER (WHERE dia = 'SABADO'), 0) +
-                COALESCE(SUM(total) FILTER (WHERE dia = 'DOMINGO'), 0)) as sabado_domingo,
+
+                COALESCE(SUM(total) FILTER (WHERE dia = 'SABADO'), 0)
+                + COALESCE(SUM(total) FILTER (WHERE dia = 'DOMINGO'), 0)
+                    AS sabado_domingo,
+
                 COALESCE(SUM(total) FILTER (WHERE dia = 'SABADO'), 0) AS sabado,
                 COALESCE(SUM(total) FILTER (WHERE dia = 'DOMINGO'), 0) AS domingo,
                 COALESCE(SUM(total) FILTER (WHERE dia = 'LUNES'), 0) AS lunes,
-                (COALESCE(SUM(total) FILTER (WHERE dia = 'MARTES'), 0) +
-                COALESCE(SUM(total) FILTER (WHERE dia = 'MIERCOLES'), 0) +
-                COALESCE(SUM(total) FILTER (WHERE dia = 'JUEVES'), 0) +
-                COALESCE(SUM(total) FILTER (WHERE dia = 'VIERNES'), 0) +
-                COALESCE(SUM(total) FILTER (WHERE dia = 'SABADO'), 0) +
-                COALESCE(SUM(total) FILTER (WHERE dia = 'DOMINGO'), 0) +
-                COALESCE(SUM(total) FILTER (WHERE dia = 'LUNES'), 0)
-                ) as total
+
+                COALESCE(SUM(total), 0) AS total
             FROM totales
             GROUP BY
                 id_ingrediente,

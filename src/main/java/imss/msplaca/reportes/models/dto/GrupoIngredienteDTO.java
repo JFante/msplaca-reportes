@@ -13,11 +13,13 @@ public class GrupoIngredienteDTO {
 
 	private Long idGrupoIngrediente;
 	private String desGrupoIngrediente;
+	private String cveGrupo;
 	// Unidad
 	private String letraGrupoIngrediente;
-	// dummy, ajustar query despues
+	
 	private String letraUnidadGrupoIngrediente;
 	// presentacion
+	private String letraPresentacionGrupoIngrediente;
 	private String presentacionGrupo;
 	
 
