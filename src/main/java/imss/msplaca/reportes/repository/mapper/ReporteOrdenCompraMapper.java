@@ -220,6 +220,7 @@ public interface ReporteOrdenCompraMapper {
                     t.id_ingrediente,
                     t.descripcion_ingrediente AS ingrediente,
                     t.ind_sin_redondeo,
+                    UPPER(ppi2.descripcion_unidad) AS "unidadIngrediente",
                     UPPER(LEFT(ppi3.descripcion_presentacion, 1)) AS presentacion,
                     d.dia_semana AS dia,
                     pui.num_porcion,
@@ -252,6 +253,7 @@ public interface ReporteOrdenCompraMapper {
                     t.id_ingrediente,
                     t.descripcion_ingrediente,
                     t.ind_sin_redondeo,
+                    ppi2.descripcion_unidad,
                     ppi3.descripcion_presentacion,
                     d.id_periodo_dia,
                     d.dia_semana,
@@ -264,6 +266,7 @@ public interface ReporteOrdenCompraMapper {
                 SELECT
                     id_ingrediente,
                     ingrediente,
+                    "unidadIngrediente",
                     presentacion,
                     dia,
                     CASE
@@ -276,6 +279,7 @@ public interface ReporteOrdenCompraMapper {
             SELECT
                 id_ingrediente,
                 ingrediente,
+                "unidadIngrediente",
                 presentacion,
                 COALESCE(SUM(total) FILTER (WHERE dia = 'MARTES'), 0) AS martes,
                 COALESCE(SUM(total) FILTER (WHERE dia = 'MIERCOLES'), 0) AS miercoles,
@@ -289,12 +293,12 @@ public interface ReporteOrdenCompraMapper {
                 COALESCE(SUM(total) FILTER (WHERE dia = 'SABADO'), 0) AS sabado,
                 COALESCE(SUM(total) FILTER (WHERE dia = 'DOMINGO'), 0) AS domingo,
                 COALESCE(SUM(total) FILTER (WHERE dia = 'LUNES'), 0) AS lunes,
-
                 COALESCE(SUM(total), 0) AS total
             FROM totales
             GROUP BY
                 id_ingrediente,
                 ingrediente,
+                "unidadIngrediente",
                 presentacion
             ORDER BY ingrediente
             """)

@@ -212,6 +212,7 @@ public interface ReporteRequisionInternaMapper {
                     t.id_ingrediente AS id_ingrediente,
                     t.descripcion_ingrediente AS ingrediente,
                     t.ind_sin_redondeo,
+                    UPPER(ppi2.descripcion_unidad) AS "unidadIngrediente",
                     UPPER(ppi3.descripcion_presentacion) AS presentacion,
                     d.dia_semana AS dia,
                     pui.num_porcion AS num_porcion,
@@ -245,6 +246,7 @@ public interface ReporteRequisionInternaMapper {
                     t.id_ingrediente,
                     t.descripcion_ingrediente,
                     t.ind_sin_redondeo,
+                    ppi2.descripcion_unidad,
                     ppi3.descripcion_presentacion,
                     d.id_periodo_dia,
                     d.dia_semana,
@@ -257,6 +259,7 @@ public interface ReporteRequisionInternaMapper {
                 SELECT
                     id_ingrediente,
                     ingrediente,
+                    "unidadIngrediente",
                     presentacion,
                     dia,
                     CASE
@@ -269,6 +272,7 @@ public interface ReporteRequisionInternaMapper {
             SELECT
                 id_ingrediente,
                 ingrediente,
+                "unidadIngrediente",
                 presentacion,
                 COALESCE(SUM(total) FILTER (WHERE dia = 'MARTES'), 0) AS martes,
                 COALESCE(SUM(total) FILTER (WHERE dia = 'MIERCOLES'), 0) AS miercoles,
@@ -289,6 +293,7 @@ public interface ReporteRequisionInternaMapper {
             GROUP BY
                 id_ingrediente,
                 ingrediente,
+                "unidadIngrediente",
                 presentacion
             ORDER BY ingrediente
             """)

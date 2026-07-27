@@ -55,14 +55,14 @@
 						<bottomPen lineWidth="1.5" lineStyle="Solid" lineColor="#000000"/>
 					</box>
 				</element>
-				<element kind="textField" uuid="7b3a9c11-0000-0000-0000-000000000002" mode="Opaque" x="131" y="0" width="46" height="16" backcolor="#EDEFF2" textAdjust="StretchHeight" bold="true" hTextAlign="Left" vTextAlign="Middle">
+				<element kind="textField" uuid="7b3a9c11-0000-0000-0000-000000000002" mode="Opaque" x="131" y="0" width="49" height="16" backcolor="#EDEFF2" textAdjust="StretchHeight" bold="true" hTextAlign="Left" vTextAlign="Middle">
 					<expression><![CDATA[$F{letraPresentacionGrupoIngrediente} != null ? $F{letraPresentacionGrupoIngrediente} : ""]]></expression>
 					<box>
 						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 						<bottomPen lineWidth="1.5" lineStyle="Solid" lineColor="#000000"/>
 					</box>
 				</element>
-				<element kind="staticText" uuid="d2f6a1f1-1a2b-4c3d-9e5f-7a8b9c0d1e2f" stretchType="ElementGroupHeight" mode="Opaque" x="177" y="0" width="583" height="16" backcolor="#EDEFF2" bold="true" vTextAlign="Middle">
+				<element kind="staticText" uuid="d2f6a1f1-1a2b-4c3d-9e5f-7a8b9c0d1e2f" stretchType="ElementGroupHeight" mode="Opaque" x="180" y="0" width="580" height="16" backcolor="#EDEFF2" bold="true" vTextAlign="Middle">
 					<text><![CDATA[]]></text>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -127,7 +127,7 @@
 				<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 			</box>
 		</element>
-		<element kind="staticText" uuid="7b3a9c11-0000-0000-0000-000000000003" mode="Opaque" x="131" y="0" width="46" height="27" backcolor="#EDEFF2" bold="true" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="staticText" uuid="7b3a9c11-0000-0000-0000-000000000003" mode="Opaque" x="131" y="0" width="49" height="27" backcolor="#EDEFF2" bold="true" hTextAlign="Center" vTextAlign="Middle">
 			<text><![CDATA[]]></text>
 			<box>
 				<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -136,7 +136,7 @@
 				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 			</box>
 		</element>
-		<element kind="staticText" uuid="d2a10001-0000-0000-0000-000000000001" mode="Opaque" x="177" y="0" width="65" height="27" backcolor="#EDEFF2" bold="true" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="staticText" uuid="d2a10001-0000-0000-0000-000000000001" mode="Opaque" x="180" y="0" width="65" height="27" backcolor="#EDEFF2" bold="true" hTextAlign="Center" vTextAlign="Middle">
 			<text><![CDATA[MARTES]]></text>
 			<box>
 				<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -145,7 +145,7 @@
 				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 			</box>
 		</element>
-		<element kind="staticText" uuid="d2a10002-0000-0000-0000-000000000002" mode="Opaque" x="242" y="0" width="65" height="27" backcolor="#EDEFF2" bold="true" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="staticText" uuid="d2a10002-0000-0000-0000-000000000002" mode="Opaque" x="245" y="0" width="65" height="27" backcolor="#EDEFF2" bold="true" hTextAlign="Center" vTextAlign="Middle">
 			<text><![CDATA[MIÉRCOLES]]></text>
 			<box>
 				<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -154,7 +154,7 @@
 				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 			</box>
 		</element>
-		<element kind="staticText" uuid="d2a10003-0000-0000-0000-000000000003" mode="Opaque" x="307" y="0" width="65" height="27" backcolor="#EDEFF2" bold="true" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="staticText" uuid="d2a10003-0000-0000-0000-000000000003" mode="Opaque" x="310" y="0" width="65" height="27" backcolor="#EDEFF2" bold="true" hTextAlign="Center" vTextAlign="Middle">
 			<text><![CDATA[JUEVES]]></text>
 			<box>
 				<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -163,7 +163,7 @@
 				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 			</box>
 		</element>
-		<element kind="staticText" uuid="d2a10004-0000-0000-0000-000000000004" mode="Opaque" x="372" y="0" width="65" height="27" backcolor="#EDEFF2" bold="true" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="staticText" uuid="d2a10004-0000-0000-0000-000000000004" mode="Opaque" x="375" y="0" width="65" height="27" backcolor="#EDEFF2" bold="true" hTextAlign="Center" vTextAlign="Middle">
 			<text><![CDATA[VIERNES]]></text>
 			<box>
 				<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -172,7 +172,7 @@
 				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 			</box>
 		</element>
-		<element kind="staticText" uuid="d2a10006-0000-0000-0000-000000000006" mode="Opaque" x="437" y="0" width="65" height="27" backcolor="#EDEFF2" bold="true" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="staticText" uuid="d2a10006-0000-0000-0000-000000000006" mode="Opaque" x="440" y="0" width="65" height="27" backcolor="#EDEFF2" bold="true" hTextAlign="Center" vTextAlign="Middle">
 			<text><![CDATA[]]></text>
 			<box>
 				<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -181,7 +181,7 @@
 				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 			</box>
 		</element>
-		<element kind="staticText" uuid="d2a10007-0000-0000-0000-000000000007" mode="Opaque" x="502" y="0" width="65" height="27" backcolor="#EDEFF2" bold="true" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="staticText" uuid="d2a10007-0000-0000-0000-000000000007" mode="Opaque" x="505" y="0" width="65" height="27" backcolor="#EDEFF2" bold="true" hTextAlign="Center" vTextAlign="Middle">
 			<text><![CDATA[]]></text>
 			<box>
 				<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -190,7 +190,7 @@
 				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 			</box>
 		</element>
-		<element kind="staticText" uuid="d2a10008-0000-0000-0000-000000000008" mode="Opaque" x="567" y="0" width="65" height="27" backcolor="#EDEFF2" bold="true" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="staticText" uuid="d2a10008-0000-0000-0000-000000000008" mode="Opaque" x="570" y="0" width="65" height="27" backcolor="#EDEFF2" bold="true" hTextAlign="Center" vTextAlign="Middle">
 			<text><![CDATA[LUNES]]></text>
 			<box>
 				<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -199,7 +199,7 @@
 				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 			</box>
 		</element>
-		<element kind="staticText" uuid="d2a10009-0000-0000-0000-000000000009" mode="Opaque" x="632" y="0" width="65" height="27" backcolor="#EDEFF2" bold="true" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="staticText" uuid="d2a10009-0000-0000-0000-000000000009" mode="Opaque" x="635" y="0" width="65" height="27" backcolor="#EDEFF2" bold="true" hTextAlign="Center" vTextAlign="Middle">
 			<text><![CDATA[SEMANA]]></text>
 			<box>
 				<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -208,7 +208,7 @@
 				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 			</box>
 		</element>
-		<element kind="staticText" uuid="d2a1000a-0000-0000-0000-00000000000a" mode="Opaque" x="697" y="0" width="63" height="27" backcolor="#EDEFF2" bold="true" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="staticText" uuid="d2a1000a-0000-0000-0000-00000000000a" mode="Opaque" x="700" y="0" width="60" height="27" backcolor="#EDEFF2" bold="true" hTextAlign="Center" vTextAlign="Middle">
 			<text><![CDATA[CONCEPTO]]></text>
 			<box>
 				<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -226,7 +226,7 @@
 				<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 			</box>
 		</element>
-		<element kind="staticText" uuid="7b3a9c11-0000-0000-0000-000000000004" stretchType="ElementGroupHeight" x="131" y="27" width="46" height="26" bold="true" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="staticText" uuid="7b3a9c11-0000-0000-0000-000000000004" stretchType="ElementGroupHeight" x="131" y="27" width="49" height="26" bold="true" hTextAlign="Center" vTextAlign="Middle">
 			<text><![CDATA[]]></text>
 			<box>
 				<topPen lineWidth="0.0"/>
@@ -235,7 +235,7 @@
 				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 			</box>
 		</element>
-		<element kind="textField" uuid="d2a20001-0000-0000-0000-000000000001" stretchType="ElementGroupHeight" x="177" y="27" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="textField" uuid="d2a20001-0000-0000-0000-000000000001" stretchType="ElementGroupHeight" x="180" y="27" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
 			<expression><![CDATA[($P{fechasSurtido}.size() > 0 ? (String)$P{fechasSurtido}.get(0) : "")]]></expression>
 			<box>
 				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -243,7 +243,7 @@
 				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 			</box>
 		</element>
-		<element kind="textField" uuid="d2a20002-0000-0000-0000-000000000002" stretchType="ElementGroupHeight" x="242" y="27" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="textField" uuid="d2a20002-0000-0000-0000-000000000002" stretchType="ElementGroupHeight" x="245" y="27" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
 			<expression><![CDATA[($P{fechasSurtido}.size() > 1 ? (String)$P{fechasSurtido}.get(1) : "")]]></expression>
 			<box>
 				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -251,7 +251,7 @@
 				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 			</box>
 		</element>
-		<element kind="textField" uuid="d2a20003-0000-0000-0000-000000000003" stretchType="ElementGroupHeight" x="307" y="27" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="textField" uuid="d2a20003-0000-0000-0000-000000000003" stretchType="ElementGroupHeight" x="310" y="27" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
 			<expression><![CDATA[($P{fechasSurtido}.size() > 2 ? (String)$P{fechasSurtido}.get(2) : "")]]></expression>
 			<box>
 				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -259,7 +259,7 @@
 				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 			</box>
 		</element>
-		<element kind="textField" uuid="d2a20004-0000-0000-0000-000000000004" stretchType="ElementGroupHeight" x="372" y="27" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="textField" uuid="d2a20004-0000-0000-0000-000000000004" stretchType="ElementGroupHeight" x="375" y="27" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
 			<expression><![CDATA[($P{fechasSurtido}.size() > 3 ? (String)$P{fechasSurtido}.get(3) : "")]]></expression>
 			<box>
 				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -267,7 +267,7 @@
 				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 			</box>
 		</element>
-		<element kind="textField" uuid="d2a20006-0000-0000-0000-000000000006" stretchType="ElementGroupHeight" x="437" y="27" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="textField" uuid="d2a20006-0000-0000-0000-000000000006" stretchType="ElementGroupHeight" x="440" y="27" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
 			<expression><![CDATA[($P{fechasSurtido}.size() > 5 ? (String)$P{fechasSurtido}.get(5) : "")]]></expression>
 			<box>
 				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -275,7 +275,7 @@
 				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 			</box>
 		</element>
-		<element kind="textField" uuid="d2a20007-0000-0000-0000-000000000007" stretchType="ElementGroupHeight" x="502" y="27" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="textField" uuid="d2a20007-0000-0000-0000-000000000007" stretchType="ElementGroupHeight" x="505" y="27" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
 			<expression><![CDATA[($P{fechasSurtido}.size() > 6 ? (String)$P{fechasSurtido}.get(6) : "")]]></expression>
 			<box>
 				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -283,7 +283,7 @@
 				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 			</box>
 		</element>
-		<element kind="textField" uuid="d2a20008-0000-0000-0000-000000000008" stretchType="ElementGroupHeight" x="567" y="27" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="textField" uuid="d2a20008-0000-0000-0000-000000000008" stretchType="ElementGroupHeight" x="570" y="27" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
 			<expression><![CDATA[($P{fechasSurtido}.size() > 7 ? (String)$P{fechasSurtido}.get(7) : "")]]></expression>
 			<box>
 				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -291,7 +291,7 @@
 				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 			</box>
 		</element>
-		<element kind="textField" uuid="d2a20009-0000-0000-0000-000000000009" stretchType="ElementGroupHeight" x="632" y="27" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="textField" uuid="d2a20009-0000-0000-0000-000000000009" stretchType="ElementGroupHeight" x="635" y="27" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
 			<expression><![CDATA[""]]></expression>
 			<box>
 				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -299,7 +299,7 @@
 				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 			</box>
 		</element>
-		<element kind="staticText" uuid="d2a2000a-0000-0000-0000-00000000000a" stretchType="ElementGroupHeight" x="697" y="27" width="63" height="26" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="staticText" uuid="d2a2000a-0000-0000-0000-00000000000a" stretchType="ElementGroupHeight" x="700" y="27" width="60" height="26" hTextAlign="Center" vTextAlign="Middle">
 			<text><![CDATA[]]></text>
 			<box>
 				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -316,7 +316,7 @@
 				<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 			</box>
 		</element>
-		<element kind="staticText" uuid="7b3a9c11-0000-0000-0000-000000000005" stretchType="ElementGroupHeight" x="131" y="53" width="46" height="26" bold="true" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="staticText" uuid="7b3a9c11-0000-0000-0000-000000000005" stretchType="ElementGroupHeight" x="131" y="53" width="49" height="26" bold="true" hTextAlign="Center" vTextAlign="Middle">
 			<text><![CDATA[]]></text>
 			<box>
 				<topPen lineWidth="0.0"/>
@@ -325,7 +325,7 @@
 				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 			</box>
 		</element>
-		<element kind="textField" uuid="d2a40001-0000-0000-0000-000000000001" stretchType="ElementGroupHeight" x="177" y="53" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="textField" uuid="d2a40001-0000-0000-0000-000000000001" stretchType="ElementGroupHeight" x="180" y="53" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
 			<expression><![CDATA[($P{fechasMinuta}.size() > 0 ? (String)$P{fechasMinuta}.get(0) : "")]]></expression>
 			<box>
 				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -333,7 +333,7 @@
 				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 			</box>
 		</element>
-		<element kind="textField" uuid="d2a40002-0000-0000-0000-000000000002" stretchType="ElementGroupHeight" x="242" y="53" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="textField" uuid="d2a40002-0000-0000-0000-000000000002" stretchType="ElementGroupHeight" x="245" y="53" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
 			<expression><![CDATA[($P{fechasMinuta}.size() > 1 ? (String)$P{fechasMinuta}.get(1) : "")]]></expression>
 			<box>
 				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -341,7 +341,7 @@
 				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 			</box>
 		</element>
-		<element kind="textField" uuid="d2a40003-0000-0000-0000-000000000003" stretchType="ElementGroupHeight" x="307" y="53" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="textField" uuid="d2a40003-0000-0000-0000-000000000003" stretchType="ElementGroupHeight" x="310" y="53" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
 			<expression><![CDATA[($P{fechasMinuta}.size() > 2 ? (String)$P{fechasMinuta}.get(2) : "")]]></expression>
 			<box>
 				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -349,7 +349,7 @@
 				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 			</box>
 		</element>
-		<element kind="textField" uuid="d2a40004-0000-0000-0000-000000000004" stretchType="ElementGroupHeight" x="372" y="53" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="textField" uuid="d2a40004-0000-0000-0000-000000000004" stretchType="ElementGroupHeight" x="375" y="53" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
 			<expression><![CDATA[($P{fechasMinuta}.size() > 3 ? (String)$P{fechasMinuta}.get(3) : "")]]></expression>
 			<box>
 				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -357,7 +357,7 @@
 				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 			</box>
 		</element>
-		<element kind="textField" uuid="d2a40006-0000-0000-0000-000000000006" stretchType="ElementGroupHeight" x="437" y="53" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="textField" uuid="d2a40006-0000-0000-0000-000000000006" stretchType="ElementGroupHeight" x="440" y="53" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
 			<expression><![CDATA[($P{fechasMinuta}.size() > 5 ? (String)$P{fechasMinuta}.get(5) : "")]]></expression>
 			<box>
 				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -365,7 +365,7 @@
 				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 			</box>
 		</element>
-		<element kind="textField" uuid="d2a40007-0000-0000-0000-000000000007" stretchType="ElementGroupHeight" x="502" y="53" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="textField" uuid="d2a40007-0000-0000-0000-000000000007" stretchType="ElementGroupHeight" x="505" y="53" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
 			<expression><![CDATA[($P{fechasMinuta}.size() > 6 ? (String)$P{fechasMinuta}.get(6) : "")]]></expression>
 			<box>
 				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -373,7 +373,7 @@
 				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 			</box>
 		</element>
-		<element kind="textField" uuid="d2a40008-0000-0000-0000-000000000008" stretchType="ElementGroupHeight" x="567" y="53" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="textField" uuid="d2a40008-0000-0000-0000-000000000008" stretchType="ElementGroupHeight" x="570" y="53" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
 			<expression><![CDATA[($P{fechasMinuta}.size() > 7 ? (String)$P{fechasMinuta}.get(7) : "")]]></expression>
 			<box>
 				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -381,7 +381,7 @@
 				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 			</box>
 		</element>
-		<element kind="textField" uuid="d2a40009-0000-0000-0000-000000000009" stretchType="ElementGroupHeight" x="632" y="53" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="textField" uuid="d2a40009-0000-0000-0000-000000000009" stretchType="ElementGroupHeight" x="635" y="53" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
 			<expression><![CDATA[""]]></expression>
 			<box>
 				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -389,7 +389,7 @@
 				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 			</box>
 		</element>
-		<element kind="staticText" uuid="d2a4000a-0000-0000-0000-00000000000a" stretchType="ElementGroupHeight" x="697" y="53" width="63" height="26" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="staticText" uuid="d2a4000a-0000-0000-0000-00000000000a" stretchType="ElementGroupHeight" x="700" y="53" width="60" height="26" hTextAlign="Center" vTextAlign="Middle">
 			<text><![CDATA[]]></text>
 			<box>
 				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -406,7 +406,7 @@
 				<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 			</box>
 		</element>
-		<element kind="staticText" uuid="7b3a9c11-0000-0000-0000-000000000006" stretchType="ElementGroupHeight" x="131" y="79" width="46" height="26" bold="true" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="staticText" uuid="7b3a9c11-0000-0000-0000-000000000006" stretchType="ElementGroupHeight" x="131" y="79" width="49" height="26" bold="true" hTextAlign="Center" vTextAlign="Middle">
 			<text><![CDATA[]]></text>
 			<box>
 				<topPen lineWidth="0.0"/>
@@ -415,7 +415,7 @@
 				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 			</box>
 		</element>
-		<element kind="textField" uuid="d2a60001-0000-0000-0000-000000000001" stretchType="ElementGroupHeight" x="177" y="79" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="textField" uuid="d2a60001-0000-0000-0000-000000000001" stretchType="ElementGroupHeight" x="180" y="79" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
 			<expression><![CDATA[($P{minutas}.size() > 0 ? (String)$P{minutas}.get(0) : "")]]></expression>
 			<box>
 				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -423,7 +423,7 @@
 				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 			</box>
 		</element>
-		<element kind="textField" uuid="d2a60002-0000-0000-0000-000000000002" stretchType="ElementGroupHeight" x="242" y="79" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="textField" uuid="d2a60002-0000-0000-0000-000000000002" stretchType="ElementGroupHeight" x="245" y="79" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
 			<expression><![CDATA[($P{minutas}.size() > 1 ? (String)$P{minutas}.get(1) : "")]]></expression>
 			<box>
 				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -431,7 +431,7 @@
 				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 			</box>
 		</element>
-		<element kind="textField" uuid="d2a60003-0000-0000-0000-000000000003" stretchType="ElementGroupHeight" x="307" y="79" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="textField" uuid="d2a60003-0000-0000-0000-000000000003" stretchType="ElementGroupHeight" x="310" y="79" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
 			<expression><![CDATA[($P{minutas}.size() > 2 ? (String)$P{minutas}.get(2) : "")]]></expression>
 			<box>
 				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -439,7 +439,7 @@
 				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 			</box>
 		</element>
-		<element kind="textField" uuid="d2a60004-0000-0000-0000-000000000004" stretchType="ElementGroupHeight" x="372" y="79" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="textField" uuid="d2a60004-0000-0000-0000-000000000004" stretchType="ElementGroupHeight" x="375" y="79" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
 			<expression><![CDATA[($P{minutas}.size() > 3 ? (String)$P{minutas}.get(3) : "")]]></expression>
 			<box>
 				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -447,7 +447,7 @@
 				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 			</box>
 		</element>
-		<element kind="textField" uuid="d2a60006-0000-0000-0000-000000000006" stretchType="ElementGroupHeight" x="437" y="79" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="textField" uuid="d2a60006-0000-0000-0000-000000000006" stretchType="ElementGroupHeight" x="440" y="79" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
 			<expression><![CDATA[($P{minutas}.size() > 5 ? (String)$P{minutas}.get(5) : "")]]></expression>
 			<box>
 				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -455,7 +455,7 @@
 				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 			</box>
 		</element>
-		<element kind="textField" uuid="d2a60007-0000-0000-0000-000000000007" stretchType="ElementGroupHeight" x="502" y="79" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="textField" uuid="d2a60007-0000-0000-0000-000000000007" stretchType="ElementGroupHeight" x="505" y="79" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
 			<expression><![CDATA[($P{minutas}.size() > 6 ? (String)$P{minutas}.get(6) : "")]]></expression>
 			<box>
 				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -463,7 +463,7 @@
 				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 			</box>
 		</element>
-		<element kind="textField" uuid="d2a60008-0000-0000-0000-000000000008" stretchType="ElementGroupHeight" x="567" y="79" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="textField" uuid="d2a60008-0000-0000-0000-000000000008" stretchType="ElementGroupHeight" x="570" y="79" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
 			<expression><![CDATA[($P{minutas}.size() > 7 ? (String)$P{minutas}.get(7) : "")]]></expression>
 			<box>
 				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -471,7 +471,7 @@
 				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 			</box>
 		</element>
-		<element kind="textField" uuid="d2a60009-0000-0000-0000-000000000009" stretchType="ElementGroupHeight" x="632" y="79" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="textField" uuid="d2a60009-0000-0000-0000-000000000009" stretchType="ElementGroupHeight" x="635" y="79" width="65" height="26" hTextAlign="Center" vTextAlign="Middle">
 			<expression><![CDATA[""]]></expression>
 			<box>
 				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -479,7 +479,7 @@
 				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 			</box>
 		</element>
-		<element kind="staticText" uuid="d2a6000a-0000-0000-0000-00000000000a" stretchType="ElementGroupHeight" x="697" y="79" width="63" height="26" hTextAlign="Center" vTextAlign="Middle">
+		<element kind="staticText" uuid="d2a6000a-0000-0000-0000-00000000000a" stretchType="ElementGroupHeight" x="700" y="79" width="60" height="26" hTextAlign="Center" vTextAlign="Middle">
 			<text><![CDATA[]]></text>
 			<box>
 				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -516,7 +516,7 @@
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 			</element>
-			<element kind="textField" uuid="7b3a9c11-0000-0000-0000-000000000001" stretchType="ElementGroupHeight" x="131" y="0" width="46" height="16" textAdjust="StretchHeight" hTextAlign="Left" vTextAlign="Middle">
+			<element kind="textField" uuid="7b3a9c11-0000-0000-0000-000000000001" stretchType="ElementGroupHeight" x="131" y="0" width="49" height="16" textAdjust="StretchHeight" hTextAlign="Left" vTextAlign="Middle">
 				<expression><![CDATA[$F{letraPresentacion}]]></expression>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -525,7 +525,7 @@
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 			</element>
-			<element kind="textField" uuid="e32e9b4c-40c0-4253-8b98-d10b690de2e3" stretchType="ElementGroupHeight" x="177" y="0" width="65" height="16" hTextAlign="Center" vTextAlign="Middle">
+			<element kind="textField" uuid="e32e9b4c-40c0-4253-8b98-d10b690de2e3" stretchType="ElementGroupHeight" x="180" y="0" width="65" height="16" hTextAlign="Center" vTextAlign="Middle">
 				<expression><![CDATA[(java.lang.Integer)$F{numCantidadPorDia}.get(0)]]></expression>
 				<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -536,7 +536,7 @@
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 			</element>
-			<element kind="textField" uuid="6d4303bf-5bd4-41cf-b62d-70ab2c097a67" stretchType="ElementGroupHeight" x="242" y="0" width="65" height="16" hTextAlign="Center" vTextAlign="Middle">
+			<element kind="textField" uuid="6d4303bf-5bd4-41cf-b62d-70ab2c097a67" stretchType="ElementGroupHeight" x="245" y="0" width="65" height="16" hTextAlign="Center" vTextAlign="Middle">
 				<expression><![CDATA[(java.lang.Integer)$F{numCantidadPorDia}.get(1)]]></expression>
 				<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				<box>
@@ -546,7 +546,7 @@
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 			</element>
-			<element kind="textField" uuid="20e57acd-b6bc-427d-9475-3732b9e4d031" stretchType="ElementGroupHeight" x="307" y="0" width="65" height="16" hTextAlign="Center" vTextAlign="Middle">
+			<element kind="textField" uuid="20e57acd-b6bc-427d-9475-3732b9e4d031" stretchType="ElementGroupHeight" x="310" y="0" width="65" height="16" hTextAlign="Center" vTextAlign="Middle">
 				<expression><![CDATA[(java.lang.Integer)$F{numCantidadPorDia}.get(2)]]></expression>
 				<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				<box>
@@ -556,7 +556,7 @@
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 			</element>
-			<element kind="textField" uuid="061e7f1e-4526-44ae-a5c5-b373cba26d42" stretchType="ElementGroupHeight" x="372" y="0" width="65" height="16" hTextAlign="Center" vTextAlign="Middle">
+			<element kind="textField" uuid="061e7f1e-4526-44ae-a5c5-b373cba26d42" stretchType="ElementGroupHeight" x="375" y="0" width="65" height="16" hTextAlign="Center" vTextAlign="Middle">
 				<expression><![CDATA[(java.lang.Integer)$F{numCantidadPorDia}.get(3)]]></expression>
 				<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				<box>
@@ -566,7 +566,7 @@
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 			</element>
-			<element kind="textField" uuid="81a3f0d1-617b-47c3-b65a-9f7b92e2275a" stretchType="ElementGroupHeight" x="437" y="0" width="65" height="16" hTextAlign="Center" vTextAlign="Middle">
+			<element kind="textField" uuid="81a3f0d1-617b-47c3-b65a-9f7b92e2275a" stretchType="ElementGroupHeight" x="440" y="0" width="65" height="16" hTextAlign="Center" vTextAlign="Middle">
 				<expression><![CDATA[(java.lang.Integer)$F{numCantidadPorDia}.get(5)]]></expression>
 				<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				<box>
@@ -576,7 +576,7 @@
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 			</element>
-			<element kind="textField" uuid="f534e114-c1f8-4a68-a760-307357db505f" stretchType="ElementGroupHeight" x="502" y="0" width="65" height="16" hTextAlign="Center" vTextAlign="Middle">
+			<element kind="textField" uuid="f534e114-c1f8-4a68-a760-307357db505f" stretchType="ElementGroupHeight" x="505" y="0" width="65" height="16" hTextAlign="Center" vTextAlign="Middle">
 				<expression><![CDATA[(java.lang.Integer)$F{numCantidadPorDia}.get(6)]]></expression>
 				<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				<box>
@@ -586,7 +586,7 @@
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 			</element>
-			<element kind="textField" uuid="a99118ff-5c98-4212-a7ea-bbcde8627800" stretchType="ElementGroupHeight" x="567" y="0" width="65" height="16" hTextAlign="Center" vTextAlign="Middle">
+			<element kind="textField" uuid="a99118ff-5c98-4212-a7ea-bbcde8627800" stretchType="ElementGroupHeight" x="570" y="0" width="65" height="16" hTextAlign="Center" vTextAlign="Middle">
 				<expression><![CDATA[(java.lang.Integer)$F{numCantidadPorDia}.get(7)]]></expression>
 				<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				<box>
@@ -596,7 +596,7 @@
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 			</element>
-			<element kind="textField" uuid="4033fe44-3357-4749-a9d2-f31f4aa17cb1" stretchType="ElementGroupHeight" x="632" y="0" width="65" height="16" hTextAlign="Center" vTextAlign="Middle">
+			<element kind="textField" uuid="4033fe44-3357-4749-a9d2-f31f4aa17cb1" stretchType="ElementGroupHeight" x="635" y="0" width="65" height="16" hTextAlign="Center" vTextAlign="Middle">
 				<expression><![CDATA[(java.lang.Integer)$F{numCantidadPorDia}.get(8)]]></expression>
 				<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -607,7 +607,7 @@
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 			</element>
-			<element kind="textField" uuid="4033fe45-0000-0000-0000-000000000000" stretchType="ElementGroupHeight" x="697" y="0" width="63" height="16" hTextAlign="Center" vTextAlign="Middle">
+			<element kind="textField" uuid="4033fe45-0000-0000-0000-000000000000" stretchType="ElementGroupHeight" x="700" y="0" width="60" height="16" hTextAlign="Center" vTextAlign="Middle">
 				<expression><![CDATA[""]]></expression>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
