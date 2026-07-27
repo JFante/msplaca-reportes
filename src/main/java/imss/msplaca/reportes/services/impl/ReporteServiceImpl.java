@@ -190,6 +190,88 @@ public class ReporteServiceImpl implements ReporteService {
 		return folio;
 	}
 
+
+	private String generarFolioOrdenCompra(Long idReporte, Long idUnidad, String cveGrupo, Long consecutivo) {
+
+		TipoReporte tipoReporte = obtenerTipoReporte(idReporte);
+
+		var unidad = catalogoMapper.buscarUmfPorId(idUnidad);
+		if (unidad == null || StringUtils.isBlank(unidad.clave())) {
+			throw new IllegalArgumentException("Unidad no encontrada para id: " + idUnidad);
+		}
+		if (StringUtils.isBlank(cveGrupo)) {
+			throw new IllegalArgumentException("Grupo de ingrediente sin clave para folio de orden de compra");
+		}
+
+		String cveReporteCompleto = tipoReporte.getCveReporte();
+		String cveReporte = cveReporteCompleto.substring(cveReporteCompleto.length() - 2);
+		String cveGrupoFolio = cveGrupo.substring(0, Math.min(2, cveGrupo.length()));
+		String cveUnidad = unidad.clave();
+		String anioActual = String.format("%02d", LocalDate.now().getYear() % 100);
+		String cveConsecutivo = String.format("%04d", consecutivo);
+
+		return cveReporte + cveGrupoFolio + cveUnidad + anioActual + cveConsecutivo;
+	}
+
+	/***
+	 * Busca si ya existe un reporte de orden de compra con la misma
+	 * combinación de tipo de reporte, umf, grupo de ingrediente, año y
+	 * periodo (fechaInicio/fechaFin), para reutilizar su folio en vez de
+	 * generar uno nuevo.
+	 *
+	 * @param request
+	 * @param cveGrupo
+	 * @return el reporte ya existente, o null si no hay coincidencia
+	 */
+	private ReporteDto obtenerReporteExistenteOrdenCompra(OrdenReporteRequest request, String cveGrupo) {
+		Integer numAnio = fechaUtilService.obtenerAnioActual();
+		ReporteDto filtro = ReporteDto.builder()
+				.idTipoReporte(request.getIdReporte())
+				.idUmf(request.getIdUnidad())
+				.cveGrupo(cveGrupo)
+				.numAnio(numAnio)
+				.fechaInicio(request.getFechaInicio())
+				.fechaFin(request.getFechaFin())
+				.build();
+		return reporteMapper.buscarReporteExistenteOrdenCompra(filtro);
+	}
+
+	/***
+	 * Guarda el reporte de orden de compra para el grupo de ingrediente
+	 * indicado, asignándole folio (RN063) y consecutivo propios de ese
+	 * grupo.
+	 *
+	 * @param request
+	 * @param usuarioClaims
+	 * @param grupoIngrediente
+	 * @return
+	 */
+	private ReporteDto guardarDatosReporteOrdenCompra(OrdenReporteRequest request, UsuarioClaims usuarioClaims,
+			GrupoIngredienteDTO grupoIngrediente) {
+		Integer numAnio = fechaUtilService.obtenerAnioActual();
+		String cveGrupo = grupoIngrediente.getCveGrupo();
+		Long consecutivo = reporteMapper.obtenerSiguienteConsecutivoOrdenCompra(request.getIdReporte(), cveGrupo, numAnio);
+		Long idUsuarioSesion = usuarioClaims.getIdUsuario();
+
+		ReporteDto reporte = ReporteDto.builder()
+				.desFolio(generarFolioOrdenCompra(request.getIdReporte(), request.getIdUnidad(), cveGrupo, consecutivo))
+				.cveGrupo(cveGrupo)
+				.idUmf(request.getIdUnidad())
+				.idServicio(request.getIdServicio())
+				.idTipoReporte(request.getIdReporte())
+				.numConsecutivo(consecutivo)
+				.numAnio(numAnio)
+				.idPeriodo(request.getIdPeriodo())
+				.fechaInicio(request.getFechaInicio())
+				.fechaFin(request.getFechaFin())
+				.indActivo(true)
+				.idUsuarioAlta(idUsuarioSesion)
+				.build();
+
+		reporteMapper.insert(reporte);
+		return reporte;
+	}
+
 	@Override
 	public byte[] obtenerReporteSolicitudExtraordinariaProveedor(Long idSolicitudProveedor,Integer idFormato) {
 		log.info("obtenerReporteSolicitudExtraordinariaProveedor {}  {} ", idSolicitudProveedor, idFormato);
@@ -354,9 +436,11 @@ public class ReporteServiceImpl implements ReporteService {
 		
 		log.info("generarJasperPrintOrdenCompra {} grupoIngrediente={}", request, grupoIngrediente.getIdGrupoIngrediente());
 
-		// se guarda el reporte para generar el folio (1 folio por periodo+grupo)
-		// TODO ajustar el folio
-		var reporte = this.guardarDatosReporte(request, usuarioClaims);
+		// folio por periodo+grupo (RN063); se reutiliza si ya existe uno para esta combinación
+		ReporteDto reporte = obtenerReporteExistenteOrdenCompra(request, grupoIngrediente.getCveGrupo());
+		if (reporte == null) {
+			reporte = guardarDatosReporteOrdenCompra(request, usuarioClaims, grupoIngrediente);
+		}
 
 		var ingredientes = reporteOrdenCompraMapper.obtenerIngredientesPorGrupo(request,grupoIngrediente.getIdGrupoIngrediente());
 		List<IngredienteDTO> ingredientesOrdenCompra = mapearIngredientesPorGrupo(ingredientes, grupoIngrediente);

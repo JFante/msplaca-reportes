@@ -28,7 +28,7 @@ public interface ReporteMinutaDesarrolladaRacionMapper {
             WHERE 
               d.fecha = TO_DATE(#{r.fecha}, 'DD/MM/YYYY')
               AND me.id_umf = #{r.idUnidad}
-              AND me.id_servicio = #{r.idServicio}
+              AND (CAST(#{r.idServicio} AS BIGINT) IS NULL OR me.id_servicio = #{r.idServicio})
               AND me.id_variedad IN (1, 2, 3, 4, 5, 6, 7, 8, 11, 13)
             GROUP BY
                 me.id_minuta_variedad,
@@ -64,7 +64,7 @@ public interface ReporteMinutaDesarrolladaRacionMapper {
             
             WHERE d.fecha = TO_DATE(#{r.fecha}, 'DD/MM/YYYY')
               AND me.id_umf = #{r.idUnidad}
-              AND me.id_servicio = #{r.idServicio}
+              AND (CAST(#{r.idServicio} AS BIGINT) IS NULL OR me.id_servicio = #{r.idServicio})
               AND pa.ind_activo = TRUE
               AND pv.descripcion_variedad IN (
                   'Normal A', 'Normal B', 'Blanda', 'Especial',
@@ -113,7 +113,7 @@ public interface ReporteMinutaDesarrolladaRacionMapper {
                 INNER JOIN catalogo.presentacion_ingrediente pps ON pps.id_presentacion = ppi2.id_presentacion
                 WHERE 
                   pa.id_platillo = #{idPlatillo}
-                  AND me.id_servicio = #{r.idServicio}
+                  AND (CAST(#{r.idServicio} AS BIGINT) IS NULL OR me.id_servicio = #{r.idServicio})
                   AND pa.ind_activo = TRUE
                 GROUP BY pp.nombre_platillo, t.descripcion_ingrediente, pps.descripcion_presentacion
             )
@@ -171,7 +171,7 @@ public interface ReporteMinutaDesarrolladaRacionMapper {
                 INNER JOIN receta.platillo pp ON pp.id_platillo = pa.id_platillo
                 WHERE d.fecha = TO_DATE(#{r.fecha}, 'DD/MM/YYYY')
                   AND me.id_umf = #{r.idUnidad}
-                  AND me.id_servicio = #{r.idServicio}
+                  AND (CAST(#{r.idServicio} AS BIGINT) IS NULL OR me.id_servicio = #{r.idServicio})
                   AND pa.ind_activo = TRUE
                   AND pv.descripcion_variedad IN (
                       'Normal A', 'Normal B', 'Blanda', 'Especial',
@@ -193,7 +193,7 @@ public interface ReporteMinutaDesarrolladaRacionMapper {
                     COALESCE(SUM(pui.num_porcion * pa.num_racion_platillo) FILTER (WHERE v.descripcion_variedad = 'Modificadas Na'), 0) AS "NA",
                     COALESCE(SUM(pui.num_porcion * pa.num_racion_platillo) FILTER (WHERE v.descripcion_variedad = 'Modificadas Lip'), 0) AS "LIP",
                     COALESCE(SUM(pui.num_porcion * pa.num_racion_platillo) FILTER (WHERE v.descripcion_variedad = 'Sin Colesisto'), 0) AS "SIN_COLESISTO",
-                    0::numeric AS "C",
+                    COALESCE(SUM(pui.num_porcion * pa.num_racion_platillo) FILTER (WHERE v.descripcion_variedad = 'Complementaria C'), 0) AS "C",
                     COALESCE(SUM(pui.num_porcion * pa.num_racion_platillo) FILTER (WHERE v.descripcion_variedad = 'Complementaria E'), 0) AS "E"
                 FROM resumen r
                 INNER JOIN planeacion.minuta_variedad_platillo pa ON pa.id_platillo = r.id_platillo
@@ -208,7 +208,7 @@ public interface ReporteMinutaDesarrolladaRacionMapper {
                 
                 WHERE d.fecha = TO_DATE(#{r.fecha}, 'DD/MM/YYYY')
                   AND me.id_umf = #{r.idUnidad}
-                  AND me.id_servicio = #{r.idServicio}
+                  AND (CAST(#{r.idServicio} AS BIGINT) IS NULL OR me.id_servicio = #{r.idServicio})
                   AND pa.ind_activo = TRUE
                   AND v.descripcion_variedad IN (
                       'Normal A', 'Normal B', 'Blanda', 'Especial',

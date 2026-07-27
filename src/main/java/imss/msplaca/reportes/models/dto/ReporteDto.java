@@ -20,6 +20,7 @@ public class ReporteDto {
     private Long idTipoReporte;
     private Long idPeriodo;
     private String desFolio;
+    private String cveGrupo;
     private Long numConsecutivo;
     private Integer numAnio;
     private LocalDateTime fecGeneracion;

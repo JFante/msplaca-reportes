@@ -152,7 +152,7 @@
 			</band>
 		</groupHeader>
 		<groupFooter>
-			<band height="5"/>
+			<band height="4"/>
 		</groupFooter>
 	</group>
 	<background splitType="Stretch"/>
@@ -487,7 +487,4 @@
 			<expression><![CDATA[" " + $V{PAGE_NUMBER}]]></expression>
 		</element>
 	</pageFooter>
-	<summary height="10" splitType="Stretch">
-		<property name="com.jaspersoft.studio.unit.height" value="px"/>
-	</summary>
 </jasperReport>
