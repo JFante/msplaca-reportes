@@ -1,5 +1,6 @@
 package imss.msplaca.reportes.models.dto;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -28,7 +29,7 @@ public class SolicitudIngredienteDTO {
     private String desPresentacion;
     private String letraPresentacion;
 
-    private Integer numCantidad;
+    private BigDecimal numCantidad;
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd/MM/yyyy")
     private LocalDate fecEntrega;
 

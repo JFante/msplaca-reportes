@@ -38,52 +38,52 @@ public class ReporteUtilServiceImpl implements ReporteUtilService {
 	public List<SolicitudIngredienteDTO> obtenerDatosPruebaSolicitudExtraordinaria() {
 		List<SolicitudIngredienteDTO> ingredientesDummy = List.of(
 			// ACEITES
-			SolicitudIngredienteDTO.builder().idGrupoIngrediente(1L).desGrupoIngrediente("ACEITES").desIngrediente("ACEITE DE AJONJOLI").cveIngrediente("2").desPresentacion("L").numCantidad(3).numCantidadPorDia(cantidadPorDiaDummy(3)).build(),
-			SolicitudIngredienteDTO.builder().idGrupoIngrediente(1L).desGrupoIngrediente("ACEITES").desIngrediente("ACEITE DE CARTAMO").cveIngrediente("3").desPresentacion("L").numCantidad(2).numCantidadPorDia(cantidadPorDiaDummy(2)).build(),
-			SolicitudIngredienteDTO.builder().idGrupoIngrediente(1L).desGrupoIngrediente("ACEITES").desIngrediente("ACEITE DE GIRASOL").cveIngrediente("4").desPresentacion("L").numCantidad(5).numCantidadPorDia(cantidadPorDiaDummy(5)).build(),
-			SolicitudIngredienteDTO.builder().idGrupoIngrediente(1L).desGrupoIngrediente("ACEITES").desIngrediente("ACEITE DE MAIZ").cveIngrediente("7").desPresentacion("L").numCantidad(7).numCantidadPorDia(cantidadPorDiaDummy(7)).build(),
-			SolicitudIngredienteDTO.builder().idGrupoIngrediente(1L).desGrupoIngrediente("ACEITES").desIngrediente("ACEITE DE OLIVA").cveIngrediente("8").desPresentacion("L").numCantidad(3).numCantidadPorDia(cantidadPorDiaDummy(3)).build(),
-			SolicitudIngredienteDTO.builder().idGrupoIngrediente(1L).desGrupoIngrediente("ACEITES").desIngrediente("ACEITE PURO DE CANOLA").cveIngrediente("8").desPresentacion("L").numCantidad(6).numCantidadPorDia(cantidadPorDiaDummy(6)).build(),
+			SolicitudIngredienteDTO.builder().idGrupoIngrediente(1L).desGrupoIngrediente("ACEITES").desIngrediente("ACEITE DE AJONJOLI").cveIngrediente("2").desPresentacion("L").numCantidad(BigDecimal.valueOf(3)).numCantidadPorDia(cantidadPorDiaDummy(3)).build(),
+			SolicitudIngredienteDTO.builder().idGrupoIngrediente(1L).desGrupoIngrediente("ACEITES").desIngrediente("ACEITE DE CARTAMO").cveIngrediente("3").desPresentacion("L").numCantidad(BigDecimal.valueOf(2)).numCantidadPorDia(cantidadPorDiaDummy(2)).build(),
+			SolicitudIngredienteDTO.builder().idGrupoIngrediente(1L).desGrupoIngrediente("ACEITES").desIngrediente("ACEITE DE GIRASOL").cveIngrediente("4").desPresentacion("L").numCantidad(BigDecimal.valueOf(5)).numCantidadPorDia(cantidadPorDiaDummy(5)).build(),
+			SolicitudIngredienteDTO.builder().idGrupoIngrediente(1L).desGrupoIngrediente("ACEITES").desIngrediente("ACEITE DE MAIZ").cveIngrediente("7").desPresentacion("L").numCantidad(BigDecimal.valueOf(7)).numCantidadPorDia(cantidadPorDiaDummy(7)).build(),
+			SolicitudIngredienteDTO.builder().idGrupoIngrediente(1L).desGrupoIngrediente("ACEITES").desIngrediente("ACEITE DE OLIVA").cveIngrediente("8").desPresentacion("L").numCantidad(BigDecimal.valueOf(3)).numCantidadPorDia(cantidadPorDiaDummy(3)).build(),
+			SolicitudIngredienteDTO.builder().idGrupoIngrediente(1L).desGrupoIngrediente("ACEITES").desIngrediente("ACEITE PURO DE CANOLA").cveIngrediente("8").desPresentacion("L").numCantidad(BigDecimal.valueOf(6)).numCantidadPorDia(cantidadPorDiaDummy(6)).build(),
 			// LÁCTEOS
-			SolicitudIngredienteDTO.builder().idGrupoIngrediente(2L).desGrupoIngrediente("LÁCTEOS").desIngrediente("LECHE ENTERA").cveIngrediente("1").desPresentacion("L").numCantidad(10).numCantidadPorDia(cantidadPorDiaDummy(10)).build(),
-			SolicitudIngredienteDTO.builder().idGrupoIngrediente(2L).desGrupoIngrediente("LÁCTEOS").desIngrediente("LECHE DESCREMADA").cveIngrediente("2").desPresentacion("L").numCantidad(5).numCantidadPorDia(cantidadPorDiaDummy(5)).build(),
-			SolicitudIngredienteDTO.builder().idGrupoIngrediente(2L).desGrupoIngrediente("LÁCTEOS").desIngrediente("YOGURT NATURAL").cveIngrediente("3").desPresentacion("Kg").numCantidad(8).numCantidadPorDia(cantidadPorDiaDummy(8)).build(),
-			SolicitudIngredienteDTO.builder().idGrupoIngrediente(2L).desGrupoIngrediente("LÁCTEOS").desIngrediente("QUESO FRESCO").cveIngrediente("4").desPresentacion("Kg").numCantidad(4).numCantidadPorDia(cantidadPorDiaDummy(4)).build(),
-			SolicitudIngredienteDTO.builder().idGrupoIngrediente(2L).desGrupoIngrediente("LÁCTEOS").desIngrediente("CREMA").cveIngrediente("5").desPresentacion("L").numCantidad(3).numCantidadPorDia(cantidadPorDiaDummy(3)).build(),
+			SolicitudIngredienteDTO.builder().idGrupoIngrediente(2L).desGrupoIngrediente("LÁCTEOS").desIngrediente("LECHE ENTERA").cveIngrediente("1").desPresentacion("L").numCantidad(BigDecimal.valueOf(10)).numCantidadPorDia(cantidadPorDiaDummy(10)).build(),
+			SolicitudIngredienteDTO.builder().idGrupoIngrediente(2L).desGrupoIngrediente("LÁCTEOS").desIngrediente("LECHE DESCREMADA").cveIngrediente("2").desPresentacion("L").numCantidad(BigDecimal.valueOf(5)).numCantidadPorDia(cantidadPorDiaDummy(5)).build(),
+			SolicitudIngredienteDTO.builder().idGrupoIngrediente(2L).desGrupoIngrediente("LÁCTEOS").desIngrediente("YOGURT NATURAL").cveIngrediente("3").desPresentacion("Kg").numCantidad(BigDecimal.valueOf(8)).numCantidadPorDia(cantidadPorDiaDummy(8)).build(),
+			SolicitudIngredienteDTO.builder().idGrupoIngrediente(2L).desGrupoIngrediente("LÁCTEOS").desIngrediente("QUESO FRESCO").cveIngrediente("4").desPresentacion("Kg").numCantidad(BigDecimal.valueOf(4)).numCantidadPorDia(cantidadPorDiaDummy(4)).build(),
+			SolicitudIngredienteDTO.builder().idGrupoIngrediente(2L).desGrupoIngrediente("LÁCTEOS").desIngrediente("CREMA").cveIngrediente("5").desPresentacion("L").numCantidad(BigDecimal.valueOf(3)).numCantidadPorDia(cantidadPorDiaDummy(3)).build(),
 			// CEREALES
-			SolicitudIngredienteDTO.builder().idGrupoIngrediente(3L).desGrupoIngrediente("CEREALES").desIngrediente("ARROZ").cveIngrediente("1").desPresentacion("Kg").numCantidad(20).numCantidadPorDia(cantidadPorDiaDummy(20)).build(),
-			SolicitudIngredienteDTO.builder().idGrupoIngrediente(3L).desGrupoIngrediente("CEREALES").desIngrediente("AVENA").cveIngrediente("2").desPresentacion("Kg").numCantidad(15).numCantidadPorDia(cantidadPorDiaDummy(15)).build(),
-			SolicitudIngredienteDTO.builder().idGrupoIngrediente(3L).desGrupoIngrediente("CEREALES").desIngrediente("PASTA").cveIngrediente("3").desPresentacion("Kg").numCantidad(12).numCantidadPorDia(cantidadPorDiaDummy(12)).build(),
-			SolicitudIngredienteDTO.builder().idGrupoIngrediente(3L).desGrupoIngrediente("CEREALES").desIngrediente("HARINA DE TRIGO").cveIngrediente("4").desPresentacion("Kg").numCantidad(10).numCantidadPorDia(cantidadPorDiaDummy(10)).build(),
-			SolicitudIngredienteDTO.builder().idGrupoIngrediente(3L).desGrupoIngrediente("CEREALES").desIngrediente("PAN BLANCO").cveIngrediente("5").desPresentacion("Pieza").numCantidad(50).numCantidadPorDia(cantidadPorDiaDummy(50)).build(),
+			SolicitudIngredienteDTO.builder().idGrupoIngrediente(3L).desGrupoIngrediente("CEREALES").desIngrediente("ARROZ").cveIngrediente("1").desPresentacion("Kg").numCantidad(BigDecimal.valueOf(20)).numCantidadPorDia(cantidadPorDiaDummy(20)).build(),
+			SolicitudIngredienteDTO.builder().idGrupoIngrediente(3L).desGrupoIngrediente("CEREALES").desIngrediente("AVENA").cveIngrediente("2").desPresentacion("Kg").numCantidad(BigDecimal.valueOf(15)).numCantidadPorDia(cantidadPorDiaDummy(15)).build(),
+			SolicitudIngredienteDTO.builder().idGrupoIngrediente(3L).desGrupoIngrediente("CEREALES").desIngrediente("PASTA").cveIngrediente("3").desPresentacion("Kg").numCantidad(BigDecimal.valueOf(12)).numCantidadPorDia(cantidadPorDiaDummy(12)).build(),
+			SolicitudIngredienteDTO.builder().idGrupoIngrediente(3L).desGrupoIngrediente("CEREALES").desIngrediente("HARINA DE TRIGO").cveIngrediente("4").desPresentacion("Kg").numCantidad(BigDecimal.valueOf(10)).numCantidadPorDia(cantidadPorDiaDummy(10)).build(),
+			SolicitudIngredienteDTO.builder().idGrupoIngrediente(3L).desGrupoIngrediente("CEREALES").desIngrediente("PAN BLANCO").cveIngrediente("5").desPresentacion("Pieza").numCantidad(BigDecimal.valueOf(50)).numCantidadPorDia(cantidadPorDiaDummy(50)).build(),
 			// CARNES
-			SolicitudIngredienteDTO.builder().idGrupoIngrediente(4L).desGrupoIngrediente("CARNES").desIngrediente("POLLO ENTERO").cveIngrediente("1").desPresentacion("Kg").numCantidad(30).numCantidadPorDia(cantidadPorDiaDummy(30)).build(),
-			SolicitudIngredienteDTO.builder().idGrupoIngrediente(4L).desGrupoIngrediente("CARNES").desIngrediente("RES MOLIDA").cveIngrediente("2").desPresentacion("Kg").numCantidad(25).numCantidadPorDia(cantidadPorDiaDummy(25)).build(),
-			SolicitudIngredienteDTO.builder().idGrupoIngrediente(4L).desGrupoIngrediente("CARNES").desIngrediente("CERDO LOMO").cveIngrediente("3").desPresentacion("Kg").numCantidad(15).numCantidadPorDia(cantidadPorDiaDummy(15)).build(),
-			SolicitudIngredienteDTO.builder().idGrupoIngrediente(4L).desGrupoIngrediente("CARNES").desIngrediente("ATUN EN LATA").cveIngrediente("4").desPresentacion("Pieza").numCantidad(20).numCantidadPorDia(cantidadPorDiaDummy(20)).build(),
+			SolicitudIngredienteDTO.builder().idGrupoIngrediente(4L).desGrupoIngrediente("CARNES").desIngrediente("POLLO ENTERO").cveIngrediente("1").desPresentacion("Kg").numCantidad(BigDecimal.valueOf(30)).numCantidadPorDia(cantidadPorDiaDummy(30)).build(),
+			SolicitudIngredienteDTO.builder().idGrupoIngrediente(4L).desGrupoIngrediente("CARNES").desIngrediente("RES MOLIDA").cveIngrediente("2").desPresentacion("Kg").numCantidad(BigDecimal.valueOf(25)).numCantidadPorDia(cantidadPorDiaDummy(25)).build(),
+			SolicitudIngredienteDTO.builder().idGrupoIngrediente(4L).desGrupoIngrediente("CARNES").desIngrediente("CERDO LOMO").cveIngrediente("3").desPresentacion("Kg").numCantidad(BigDecimal.valueOf(15)).numCantidadPorDia(cantidadPorDiaDummy(15)).build(),
+			SolicitudIngredienteDTO.builder().idGrupoIngrediente(4L).desGrupoIngrediente("CARNES").desIngrediente("ATUN EN LATA").cveIngrediente("4").desPresentacion("Pieza").numCantidad(BigDecimal.valueOf(20)).numCantidadPorDia(cantidadPorDiaDummy(20)).build(),
 			// VERDURAS
-			SolicitudIngredienteDTO.builder().idGrupoIngrediente(5L).desGrupoIngrediente("VERDURAS").desIngrediente("TOMATE ROJO").cveIngrediente("1").desPresentacion("Kg").numCantidad(18).numCantidadPorDia(cantidadPorDiaDummy(18)).build(),
-			SolicitudIngredienteDTO.builder().idGrupoIngrediente(5L).desGrupoIngrediente("VERDURAS").desIngrediente("CEBOLLA").cveIngrediente("2").desPresentacion("Kg").numCantidad(12).numCantidadPorDia(cantidadPorDiaDummy(12)).build(),
-			SolicitudIngredienteDTO.builder().idGrupoIngrediente(5L).desGrupoIngrediente("VERDURAS").desIngrediente("ZANAHORIA").cveIngrediente("3").desPresentacion("Kg").numCantidad(10).numCantidadPorDia(cantidadPorDiaDummy(10)).build(),
-			SolicitudIngredienteDTO.builder().idGrupoIngrediente(5L).desGrupoIngrediente("VERDURAS").desIngrediente("PAPA").cveIngrediente("4").desPresentacion("Kg").numCantidad(22).numCantidadPorDia(cantidadPorDiaDummy(22)).build(),
-			SolicitudIngredienteDTO.builder().idGrupoIngrediente(5L).desGrupoIngrediente("VERDURAS").desIngrediente("CHILE POBLANO").cveIngrediente("5").desPresentacion("Kg").numCantidad(8).numCantidadPorDia(cantidadPorDiaDummy(8)).build(),
+			SolicitudIngredienteDTO.builder().idGrupoIngrediente(5L).desGrupoIngrediente("VERDURAS").desIngrediente("TOMATE ROJO").cveIngrediente("1").desPresentacion("Kg").numCantidad(BigDecimal.valueOf(18)).numCantidadPorDia(cantidadPorDiaDummy(18)).build(),
+			SolicitudIngredienteDTO.builder().idGrupoIngrediente(5L).desGrupoIngrediente("VERDURAS").desIngrediente("CEBOLLA").cveIngrediente("2").desPresentacion("Kg").numCantidad(BigDecimal.valueOf(12)).numCantidadPorDia(cantidadPorDiaDummy(12)).build(),
+			SolicitudIngredienteDTO.builder().idGrupoIngrediente(5L).desGrupoIngrediente("VERDURAS").desIngrediente("ZANAHORIA").cveIngrediente("3").desPresentacion("Kg").numCantidad(BigDecimal.valueOf(10)).numCantidadPorDia(cantidadPorDiaDummy(10)).build(),
+			SolicitudIngredienteDTO.builder().idGrupoIngrediente(5L).desGrupoIngrediente("VERDURAS").desIngrediente("PAPA").cveIngrediente("4").desPresentacion("Kg").numCantidad(BigDecimal.valueOf(22)).numCantidadPorDia(cantidadPorDiaDummy(22)).build(),
+			SolicitudIngredienteDTO.builder().idGrupoIngrediente(5L).desGrupoIngrediente("VERDURAS").desIngrediente("CHILE POBLANO").cveIngrediente("5").desPresentacion("Kg").numCantidad(BigDecimal.valueOf(8)).numCantidadPorDia(cantidadPorDiaDummy(8)).build(),
 			// FRUTAS
-			SolicitudIngredienteDTO.builder().idGrupoIngrediente(6L).desGrupoIngrediente("FRUTAS").desIngrediente("MANZANA ROJA").cveIngrediente("1").desPresentacion("Kg").numCantidad(15).numCantidadPorDia(cantidadPorDiaDummy(15)).build(),
-			SolicitudIngredienteDTO.builder().idGrupoIngrediente(6L).desGrupoIngrediente("FRUTAS").desIngrediente("PLATANO TABASCO").cveIngrediente("2").desPresentacion("Kg").numCantidad(20).numCantidadPorDia(cantidadPorDiaDummy(20)).build(),
-			SolicitudIngredienteDTO.builder().idGrupoIngrediente(6L).desGrupoIngrediente("FRUTAS").desIngrediente("NARANJA").cveIngrediente("3").desPresentacion("Kg").numCantidad(18).numCantidadPorDia(cantidadPorDiaDummy(18)).build(),
-			SolicitudIngredienteDTO.builder().idGrupoIngrediente(6L).desGrupoIngrediente("FRUTAS").desIngrediente("MELON").cveIngrediente("4").desPresentacion("Kg").numCantidad(12).numCantidadPorDia(cantidadPorDiaDummy(12)).build(),
-			SolicitudIngredienteDTO.builder().idGrupoIngrediente(6L).desGrupoIngrediente("FRUTAS").desIngrediente("PAPAYA").cveIngrediente("5").desPresentacion("Kg").numCantidad(10).numCantidadPorDia(cantidadPorDiaDummy(10)).build(),
-			SolicitudIngredienteDTO.builder().idGrupoIngrediente(6L).desGrupoIngrediente("FRUTAS").desIngrediente("PERA").cveIngrediente("6").desPresentacion("Kg").numCantidad(8).numCantidadPorDia(cantidadPorDiaDummy(8)).build(),
+			SolicitudIngredienteDTO.builder().idGrupoIngrediente(6L).desGrupoIngrediente("FRUTAS").desIngrediente("MANZANA ROJA").cveIngrediente("1").desPresentacion("Kg").numCantidad(BigDecimal.valueOf(15)).numCantidadPorDia(cantidadPorDiaDummy(15)).build(),
+			SolicitudIngredienteDTO.builder().idGrupoIngrediente(6L).desGrupoIngrediente("FRUTAS").desIngrediente("PLATANO TABASCO").cveIngrediente("2").desPresentacion("Kg").numCantidad(BigDecimal.valueOf(20)).numCantidadPorDia(cantidadPorDiaDummy(20)).build(),
+			SolicitudIngredienteDTO.builder().idGrupoIngrediente(6L).desGrupoIngrediente("FRUTAS").desIngrediente("NARANJA").cveIngrediente("3").desPresentacion("Kg").numCantidad(BigDecimal.valueOf(18)).numCantidadPorDia(cantidadPorDiaDummy(18)).build(),
+			SolicitudIngredienteDTO.builder().idGrupoIngrediente(6L).desGrupoIngrediente("FRUTAS").desIngrediente("MELON").cveIngrediente("4").desPresentacion("Kg").numCantidad(BigDecimal.valueOf(12)).numCantidadPorDia(cantidadPorDiaDummy(12)).build(),
+			SolicitudIngredienteDTO.builder().idGrupoIngrediente(6L).desGrupoIngrediente("FRUTAS").desIngrediente("PAPAYA").cveIngrediente("5").desPresentacion("Kg").numCantidad(BigDecimal.valueOf(10)).numCantidadPorDia(cantidadPorDiaDummy(10)).build(),
+			SolicitudIngredienteDTO.builder().idGrupoIngrediente(6L).desGrupoIngrediente("FRUTAS").desIngrediente("PERA").cveIngrediente("6").desPresentacion("Kg").numCantidad(BigDecimal.valueOf(8)).numCantidadPorDia(cantidadPorDiaDummy(8)).build(),
 			// LEGUMINOSAS
-			SolicitudIngredienteDTO.builder().idGrupoIngrediente(7L).desGrupoIngrediente("LEGUMINOSAS").desIngrediente("FRIJOL NEGRO").cveIngrediente("1").desPresentacion("Kg").numCantidad(25).numCantidadPorDia(cantidadPorDiaDummy(25)).build(),
-			SolicitudIngredienteDTO.builder().idGrupoIngrediente(7L).desGrupoIngrediente("LEGUMINOSAS").desIngrediente("LENTEJA").cveIngrediente("2").desPresentacion("Kg").numCantidad(15).numCantidadPorDia(cantidadPorDiaDummy(15)).build(),
-			SolicitudIngredienteDTO.builder().idGrupoIngrediente(7L).desGrupoIngrediente("LEGUMINOSAS").desIngrediente("GARBANZO").cveIngrediente("3").desPresentacion("Kg").numCantidad(10).numCantidadPorDia(cantidadPorDiaDummy(10)).build(),
-			SolicitudIngredienteDTO.builder().idGrupoIngrediente(7L).desGrupoIngrediente("LEGUMINOSAS").desIngrediente("HABA SECA").cveIngrediente("4").desPresentacion("Kg").numCantidad(8).numCantidadPorDia(cantidadPorDiaDummy(8)).build(),
-			SolicitudIngredienteDTO.builder().idGrupoIngrediente(7L).desGrupoIngrediente("LEGUMINOSAS").desIngrediente("SOYA EN GRANO").cveIngrediente("5").desPresentacion("Kg").numCantidad(5).numCantidadPorDia(cantidadPorDiaDummy(5)).build(),
+			SolicitudIngredienteDTO.builder().idGrupoIngrediente(7L).desGrupoIngrediente("LEGUMINOSAS").desIngrediente("FRIJOL NEGRO").cveIngrediente("1").desPresentacion("Kg").numCantidad(BigDecimal.valueOf(25)).numCantidadPorDia(cantidadPorDiaDummy(25)).build(),
+			SolicitudIngredienteDTO.builder().idGrupoIngrediente(7L).desGrupoIngrediente("LEGUMINOSAS").desIngrediente("LENTEJA").cveIngrediente("2").desPresentacion("Kg").numCantidad(BigDecimal.valueOf(15)).numCantidadPorDia(cantidadPorDiaDummy(15)).build(),
+			SolicitudIngredienteDTO.builder().idGrupoIngrediente(7L).desGrupoIngrediente("LEGUMINOSAS").desIngrediente("GARBANZO").cveIngrediente("3").desPresentacion("Kg").numCantidad(BigDecimal.valueOf(10)).numCantidadPorDia(cantidadPorDiaDummy(10)).build(),
+			SolicitudIngredienteDTO.builder().idGrupoIngrediente(7L).desGrupoIngrediente("LEGUMINOSAS").desIngrediente("HABA SECA").cveIngrediente("4").desPresentacion("Kg").numCantidad(BigDecimal.valueOf(8)).numCantidadPorDia(cantidadPorDiaDummy(8)).build(),
+			SolicitudIngredienteDTO.builder().idGrupoIngrediente(7L).desGrupoIngrediente("LEGUMINOSAS").desIngrediente("SOYA EN GRANO").cveIngrediente("5").desPresentacion("Kg").numCantidad(BigDecimal.valueOf(5)).numCantidadPorDia(cantidadPorDiaDummy(5)).build(),
 			// CONDIMENTOS
-			SolicitudIngredienteDTO.builder().idGrupoIngrediente(8L).desGrupoIngrediente("CONDIMENTOS").desIngrediente("SAL DE MESA").cveIngrediente("1").desPresentacion("Kg").numCantidad(6).numCantidadPorDia(cantidadPorDiaDummy(6)).build(),
-			SolicitudIngredienteDTO.builder().idGrupoIngrediente(8L).desGrupoIngrediente("CONDIMENTOS").desIngrediente("PIMIENTA NEGRA").cveIngrediente("2").desPresentacion("Kg").numCantidad(2).numCantidadPorDia(cantidadPorDiaDummy(2)).build(),
-			SolicitudIngredienteDTO.builder().idGrupoIngrediente(8L).desGrupoIngrediente("CONDIMENTOS").desIngrediente("COMINO").cveIngrediente("3").desPresentacion("Kg").numCantidad(1).numCantidadPorDia(cantidadPorDiaDummy(1)).build()
+			SolicitudIngredienteDTO.builder().idGrupoIngrediente(8L).desGrupoIngrediente("CONDIMENTOS").desIngrediente("SAL DE MESA").cveIngrediente("1").desPresentacion("Kg").numCantidad(BigDecimal.valueOf(6)).numCantidadPorDia(cantidadPorDiaDummy(6)).build(),
+			SolicitudIngredienteDTO.builder().idGrupoIngrediente(8L).desGrupoIngrediente("CONDIMENTOS").desIngrediente("PIMIENTA NEGRA").cveIngrediente("2").desPresentacion("Kg").numCantidad(BigDecimal.valueOf(2)).numCantidadPorDia(cantidadPorDiaDummy(2)).build(),
+			SolicitudIngredienteDTO.builder().idGrupoIngrediente(8L).desGrupoIngrediente("CONDIMENTOS").desIngrediente("COMINO").cveIngrediente("3").desPresentacion("Kg").numCantidad(BigDecimal.valueOf(1)).numCantidadPorDia(cantidadPorDiaDummy(1)).build()
 		);
 		return ingredientesDummy;
 	}
@@ -338,7 +338,7 @@ public class ReporteUtilServiceImpl implements ReporteUtilService {
 			if (fila.getFecEntrega() == null) {
 				continue;
 			}
-			int cantidad = fila.getNumCantidad() != null ? fila.getNumCantidad() : 0;
+			int cantidad = fila.getNumCantidad() != null ? fila.getNumCantidad().intValue() : 0;
 
 			Integer indice = indicePorFecha.get(fila.getFecEntrega());
 			if (indice != null) {

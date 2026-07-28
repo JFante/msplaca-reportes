@@ -23,7 +23,7 @@
 	<field name="desIngrediente" class="java.lang.String"/>
 	<field name="desPresentacion" class="java.lang.String"/>
 	<field name="letraPresentacion" class="java.lang.String"/>
-	<field name="numCantidad" class="java.lang.Integer"/>
+	<field name="numCantidad" class="java.math.BigDecimal"/>
 	<field name="cveIngrediente" class="java.lang.String"/>
 	<field name="letraGrupoIngrediente" class="java.lang.String"/>
 	<field name="numCantidadPorDia" class="java.util.List"/>
@@ -165,7 +165,7 @@
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 			</element>
-			<element kind="textField" uuid="cff635ea-dcc1-44e6-aa3c-4cae6c23437a" stretchType="ElementGroupHeight" x="626" y="0" width="134" height="16" hTextAlign="Left" vTextAlign="Middle">
+			<element kind="textField" uuid="cff635ea-dcc1-44e6-aa3c-4cae6c23437a" pattern="#,##0.##" stretchType="ElementGroupHeight" x="626" y="0" width="134" height="16" hTextAlign="Left" vTextAlign="Middle">
 				<expression><![CDATA[$F{numCantidad}]]></expression>
 				<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				<property name="com.jaspersoft.studio.unit.y" value="px"/>

@@ -339,8 +339,9 @@ public class ReporteServiceImpl implements ReporteService {
 
 		for (List<SolicitudIngredienteDTO> ingrediente : mapIngredientesUnicos.values()) {
 			SolicitudIngredienteDTO fila = ingrediente.getFirst();
-			int cantidadTotalIngrediente = ingrediente.stream()
-					.mapToInt(f -> f.getNumCantidad() == null ? 0 : f.getNumCantidad()).sum();
+			BigDecimal cantidadTotalIngrediente = ingrediente.stream()
+					.map(f -> f.getNumCantidad() == null ? BigDecimal.ZERO : f.getNumCantidad())
+					.reduce(BigDecimal.ZERO, BigDecimal::add);
 
 			ingredientesTotales.add(SolicitudIngredienteDTO.builder()
 					.idSolicitudIngrediente(fila.getIdSolicitudIngrediente())
