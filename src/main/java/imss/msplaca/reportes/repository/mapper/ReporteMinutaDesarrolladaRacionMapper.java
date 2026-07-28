@@ -184,7 +184,9 @@ public interface ReporteMinutaDesarrolladaRacionMapper {
                 SELECT
                     r.id_platillo,
                     t.descripcion_ingrediente,
+                    ppi2.num_gramaje,
                     UPPER(LEFT(pps.descripcion_presentacion, 1)) AS "U",
+                    UPPER(LEFT(ppi2.descripcion_unidad, 1)) AS "P",
                     COALESCE(SUM(pui.num_porcion * pa.num_racion_platillo) FILTER (WHERE v.descripcion_variedad = 'Normal A'), 0) AS "A",
                     COALESCE(SUM(pui.num_porcion * pa.num_racion_platillo) FILTER (WHERE v.descripcion_variedad = 'Normal B'), 0) AS "B",
                     COALESCE(SUM(pui.num_porcion * pa.num_racion_platillo) FILTER (WHERE v.descripcion_variedad = 'Blanda'), 0) AS "BLANDA",
@@ -215,7 +217,7 @@ public interface ReporteMinutaDesarrolladaRacionMapper {
                       'Modificadas HC', 'Modificadas Na', 'Modificadas Lip',
                       'Sin Colesisto', 'Complementaria C', 'Complementaria E'
                   )
-                GROUP BY r.id_platillo, t.descripcion_ingrediente, pps.descripcion_presentacion
+                GROUP BY r.id_platillo, t.descripcion_ingrediente, ppi2.num_gramaje, ppi2.descripcion_unidad, pps.descripcion_presentacion
             ),
             salida AS (
                 SELECT
@@ -247,7 +249,7 @@ public interface ReporteMinutaDesarrolladaRacionMapper {
                     i.descripcion_ingrediente AS orden_nombre,
                     NULL::text AS "columna1",
                     i."U"::text AS "columna2",
-                    'L'::text AS "columnaP",
+                    i."P"::text AS "columnaP",
                     i.descripcion_ingrediente::text AS "columna4",
                     TO_CHAR(i."A", 'FM9999999990.0') AS "a",
                     TO_CHAR(i."B", 'FM9999999990.0') AS "b",
@@ -260,9 +262,12 @@ public interface ReporteMinutaDesarrolladaRacionMapper {
                     TO_CHAR(i."C", 'FM9999999990.0') AS "c",
                     TO_CHAR(i."E", 'FM9999999990.0') AS "e",
                     TO_CHAR(
-                        i."A" + i."B" + i."BLANDA" + i."ESPECIAL" + i."HC"
-                        + i."NA" + i."LIP" + i."SIN_COLESISTO" + i."C" + i."E",
-                        'FM9999999990.0'
+                        (
+                            i."A" + i."B" + i."BLANDA" + i."ESPECIAL" + i."HC"
+                            + i."NA" + i."LIP" + i."SIN_COLESISTO" + i."C" + i."E"
+                        )
+                        / NULLIF(i.num_gramaje, 0),
+                        'FM9999999990.00'
                     ) AS "total"
                 FROM ingredientes i
             )
