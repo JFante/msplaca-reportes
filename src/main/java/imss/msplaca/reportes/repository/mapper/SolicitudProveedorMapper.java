@@ -61,7 +61,7 @@ public interface SolicitudProveedorMapper {
                    UPPER(i.descripcion_ingrediente) AS "desIngrediente",
                    si.id_presentacion AS "idPresentacion",
                    UPPER(p.descripcion_presentacion) AS "desPresentacion",
-                   UPPER(pi.descripcion_unidad) AS "descUnidad",
+                   UPPER(COALESCE(um.descripcion_unidad, pi.descripcion_unidad)) AS "descUnidad",
                    UPPER(SUBSTRING(p.descripcion_presentacion FROM 1 FOR 1)) AS "letraPresentacion",
                    si.num_cantidad AS "numCantidad",
                    si.fecha_entrega AS "fecEntrega",
@@ -83,6 +83,7 @@ public interface SolicitudProveedorMapper {
                 LIMIT 1
             ) pi ON TRUE
             LEFT JOIN catalogo.grupo_ingrediente gi ON gi.id_grupo_ingrediente = pi.id_grupo_ingrediente
+            LEFT JOIN catalogo.unidad_medida um ON um.id_unidad_medida = si.id_unidad_medida
             WHERE si.id_solicitud_proveedor = #{idSolicitudProveedor}
 
         ORDER BY gi.descripcion_grupo,
