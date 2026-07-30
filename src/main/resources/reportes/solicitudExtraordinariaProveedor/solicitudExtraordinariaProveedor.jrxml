@@ -140,7 +140,7 @@
 				</box>
 			</element>
 			<element kind="textField" uuid="4c968b2f-909f-417b-aa6b-8add30798251" stretchType="ElementGroupHeight" x="360" y="0" width="133" height="16" hTextAlign="Left" vTextAlign="Middle">
-				<expression><![CDATA[$F{descUnidad}]]></expression>
+				<expression><![CDATA[$F{descUnidad} != null ? $F{descUnidad} : ""]]></expression>
 				<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				<property name="com.jaspersoft.studio.unit.height" value="px"/>
